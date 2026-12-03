@@ -1,20 +1,21 @@
 # Development
 
 From the White Line repository root, install `uv` and librsvg's
-`rsvg-convert` (the `librsvg2-bin` package on Debian or Ubuntu). Use Python
-3.11 or later. The package has no runtime Python dependencies. The locked
-development environment installs pytest, Ruff, mypy, and coverage tools.
+`rsvg-convert` (the `librsvg2-bin` package on Debian or Ubuntu). White Line
+supports Python 3.11 or later and uses the standard library. The repository's
+`.python-version` selects Python 3.15 for contributors. The locked development
+environment installs pytest, Ruff, mypy, and coverage tools.
 
 Run the following to set up the environment and check the source and figures.
 
 ```bash
-uv sync --locked --python 3.11
-uv run --locked --python 3.11 python scripts/check_registry.py
-uv run --locked --python 3.11 python scripts/build_figures.py
-uv run --locked --python 3.11 pytest tests/ --cov=src --cov-branch --cov-report=term-missing
-uv run --locked --python 3.11 ruff check src tests scripts
-uv run --locked --python 3.11 mypy src
-uv run --locked --python 3.11 python scripts/audit_project.py --report
+uv sync --locked
+uv run --locked python scripts/check_registry.py
+uv run --locked python scripts/build_figures.py
+uv run --locked pytest tests/ --cov=src --cov-branch --cov-report=term-missing
+uv run --locked ruff check src tests scripts
+uv run --locked mypy src
+uv run --locked python scripts/audit_project.py --report
 ```
 
 Every command above runs from a clone of this repository alone. `output/` is
@@ -27,13 +28,14 @@ an error.
 The lint rules and the `py311` target are pinned in `pyproject.toml`; mypy
 likewise targets Python 3.11. These targets enforce the declared
 `requires-python = ">=3.11"` floor even when development uses a newer
-interpreter. The selected development interpreter is Python 3.15, and the
-standing `.github/workflows/ci.yml` matrix runs Python 3.11 and 3.15. Each job
-builds figures and checks branch coverage, lint, types, the registry, and the
-source audit. Template publication checks remain a separate external release
-gate. Regenerate `uv.lock` with `uv lock` after dependency or Python-requirement
-changes, then use `uv sync --locked` for the recorded tool versions. Historical
-release packets retain the interpreter versions actually measured then.
+interpreter. The [CI workflow](../.github/workflows/ci.yml) defines jobs for
+Python 3.11 and 3.15. Each job builds figures and checks branch coverage, lint,
+types, the registry, and the source audit. To check the support floor locally,
+add `--python 3.11` to each `uv sync` and `uv run` command above. Template
+publication checks remain a separate external release gate. Regenerate
+`uv.lock` with `uv lock` after dependency or Python-requirement changes, then use
+`uv sync --locked` for the recorded tool versions. Historical release packets
+retain the interpreter versions actually measured then.
 
 `white_line.figures.build_figures` writes seventeen deterministic SVG/PNG
 compositions plus the
@@ -92,7 +94,9 @@ the same source revision. Name its directory `white_line`.
 
 Install Pandoc, XeLaTeX, and the TeX packages listed in the
 [pinned template requirements](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/README.md#L565-L574).
-The template uses Python 3.14 or later. Run the following from the White Line repository root.
+Run the following from the White Line repository root. The recipe uses Python
+3.11 for White Line's figures and audit. The pinned Template renderer uses
+its own Python 3.14 environment.
 
 ```bash
 white_line_root="$(pwd)"
