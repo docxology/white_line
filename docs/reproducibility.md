@@ -24,13 +24,15 @@ Use this order:
    figure registry carry the registry digest; the figure builder has no clock
    or random seed in its output.
 3. Follow the [development guide](development.md#render-and-validate-the-manuscript)
-   to register White Line with the pinned template, render the PDF and HTML
-   from `docs/manuscript/`, and validate both outputs.
+   to register White Line with the pinned template and run Stage 03 to render
+   the PDF and HTML from `docs/manuscript/`.
 4. Run `scripts/audit_project.py --require-render --write-manifest --report`
    after a fresh render. It checks figure links and labels, bibliography keys,
    source headings, and required PDF/HTML artifacts. The source manifest records
    a content fingerprint for the manuscript and generated figure inputs. A later
    source edit invalidates it.
+5. Run the template's Stage 04 validator after the strict audit so the artifact
+   manifest records the final audit report's bytes.
 
 The exact numeric contract values used by the formal and distributional sections
 are declared in `data/claim_ledger.json`; this keeps the template evidence

@@ -115,14 +115,21 @@ ln -s "$white_line_root" "$template_root/projects/working/white_line"
 
 uv run --locked --python 3.11 python scripts/audit_project.py --require-render --write-manifest --report
 uv run --locked --python 3.11 python scripts/check_figure_layout.py
+
+(
+  cd "$template_root" &&
+  uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/white_line
+)
 ```
 
 The template resolves `working/white_line` inside its own `projects/` tree and
 discovers `docs/manuscript/` in that checkout. It writes the PDF to
 `output/pdf/white_line_combined.pdf` and the HTML to `output/web/index.html`
 under the White Line checkout. The strict audit writes
-`output/reports/white_line_audit.json`. Review the PDF and HTML for the ordered
-sections, bibliography entries, and figure embeds before publishing.
+`output/reports/white_line_audit.json`. Run Stage 04 after the strict audit so
+its artifact manifest hashes the final audit report. Rerun Stage 04 if you
+rewrite the audit report. Review the PDF and HTML for the ordered sections,
+bibliography entries, and figure embeds before publishing.
 
 The default audit is source-only: its zero exit code may defer missing rendered
 artifacts, while the JSON still reports those errors and `passed: false`.
