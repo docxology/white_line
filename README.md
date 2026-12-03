@@ -99,15 +99,16 @@ true, safe, authorized, or attributable to any person or cause.
 ## Quick start
 
 From a fresh clone, install `uv` and the librsvg rasterizer described in the
-[development guide](docs/development.md). The test suite builds figures if
+[development guide](docs/development.md). The repository's `.python-version`
+selects Python 3.15 for these commands. The test suite builds figures if
 `output/figures/` is missing.
 
 ```bash
-uv sync --locked --python 3.11
-uv run --locked --python 3.11 python scripts/check_registry.py
-uv run --locked --python 3.11 python scripts/build_figures.py
-uv run --locked --python 3.11 pytest tests/ --cov=src --cov-branch --cov-report=term-missing
-uv run --locked --python 3.11 python scripts/audit_project.py --report
+uv sync --locked
+uv run --locked python scripts/check_registry.py
+uv run --locked python scripts/build_figures.py
+uv run --locked pytest tests/ --cov=src --cov-branch --cov-report=term-missing
+uv run --locked python scripts/audit_project.py --report
 ```
 
 `scripts/build_figures.py` needs `rsvg-convert` from librsvg on `PATH`; that is
