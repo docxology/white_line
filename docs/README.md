@@ -34,6 +34,7 @@ the root [README.md](../README.md) and its working rules are in
   evidence classes, and explicit empirical non-claims.
 - [correspondence.md](correspondence.md) — external design reviews received
   and the adopted/deferred/declined decision record.
+- [Dated review records](reviews/README.md) — the independent audit and its response.
 - [AGENTS.md](AGENTS.md) — technical ownership, document boundaries, and
   verification commands for this folder.
 
