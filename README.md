@@ -1,5 +1,7 @@
 # White Line
 
+**Publication:** White Line — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.24069434](https://doi.org/10.5281/zenodo.24069434) · [Cite this work](CITATION.cff)
+
 White Line is the absence ledger in the [Line Set](https://github.com/docxology/line_set). It records
 epistemic gaps, ethical restraint, and contemplative negative space without
 collapsing them into one claim or asserting a literal invisible causal force.
