@@ -21,8 +21,11 @@ types through `white_line.model`, the compatibility alias
 materializes and validates the registry, processes observations, and returns
 a `WhiteReport`. An invalid registry or malformed date string raises
 `ValueError`. An unsupported review-date type raises `TypeError`.
-Use finite observation producers. Exceptions while consuming
-an iterable propagate to the caller without a partial report.
+Intake sets aside a non-iterable input with `NON_ITERABLE_INPUT`.
+Unicode surrogate code points in a typed observation's string
+`record_id`, `note`, or `observed_on` raise `ValueError`. Use finite
+producers. Exceptions while consuming an iterator propagate without a
+partial report.
 
 Intake records set-asides, duplicates, disagreements, and unsupported date
 objects. Conflicting assertions retain the more cautious state. Same-state
