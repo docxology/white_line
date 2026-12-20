@@ -93,6 +93,6 @@ The [development guide](../development.md) owns the exact invocation order.
 | `check_registry.py` | Takes no options. Prints version, count, and digest for a structurally valid built-in ledger. A failed check exits unsuccessfully. |
 | `build_figures.py` | Accepts `--project-root`. Regenerates figure artifacts for that project and prints the output path and counts. |
 | `check_figure_layout.py` | Takes no options. Inspects printed label sizes and overflow. It exits unsuccessfully on a detected failure. |
-| `audit_project.py` | Accepts `--project-root`, `--report`, `--write-manifest`, and `--require-render`. Prints the audit JSON. `--report` also writes it under `output/reports/`. Before render, its exit status can defer render-dependent errors while the JSON remains failed. `--require-render` enforces the release check. |
+| `audit_project.py` | Accepts `--project-root`, `--report`, `--write-manifest`, and `--require-render`. Prints the audit JSON. `--report` also writes it under `output/reports/`. `--write-manifest` writes the source fingerprint only when `manifest_blocking_errors` allows the write, then reruns the audit. Before render, its exit status can defer render-dependent errors while the JSON remains failed. `--require-render` enforces the release check. |
 
 [API index](README.md)
