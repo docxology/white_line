@@ -7,6 +7,7 @@ technical folder contract is [AGENTS.md](AGENTS.md); repository orientation is
 the root [README.md](../README.md) and its working rules are in
 [AGENTS.md](../AGENTS.md).
 
+- [Python API and local tooling](api/README.md) describes imports, report and transport formats, and CLI behavior.
 - [Development](development.md) covers setup, verification, and the pinned
   render and validation commands.
 - [Manuscript source](manuscript/README.md) indexes the White Line paper, its

@@ -10,6 +10,7 @@ the generated `output/` directory. See [reproducibility](reproducibility.md) for
 ## Contents and boundaries
 
 - `architecture.md` explains the staged assessor and data model.
+- [`api/`](api/README.md) describes supported imports, report contracts, and the repository's local command interfaces.
 - `review_protocol.md` owns the human follow-up loop and executable recipes.
   Every fenced `python` block is followed immediately by a fenced `text` block
   illustrating stdout. Exercise recipes as disposable native smoke runs;
