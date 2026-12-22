@@ -2,12 +2,15 @@
 
 ## How to cite
 
-For source version 0.9.2, use the repository citation until an archive for that
-exact edition is independently verified:
+For source version 0.9.2, cite the verified Zenodo source archive:
 
 > Friedman, D. A. (2026). *White Line: A Typed Ledger for the Edge of the Claim* (version
-> 0.9.2) [Software source]. GitHub.
-> <https://github.com/docxology/white_line>
+> 0.9.2) [Software source]. Zenodo.
+> <https://doi.org/10.5281/zenodo.24124429>
+
+The deposit contains `docxology/white_line-v0.9.2.zip`. Its files match the
+[v0.9.2 Git tag](https://github.com/docxology/white_line/tree/v0.9.2). Cite later
+source checkouts by repository and exact revision.
 
 BibTeX:
 
@@ -17,15 +20,13 @@ BibTeX:
   title   = {White Line: A Typed Ledger for the Edge of the Claim},
   version = {0.9.2},
   year    = {2026},
-  url     = {https://github.com/docxology/white_line}
+  doi     = {10.5281/zenodo.24124429}
 }
 ```
 
-Previously verified source archive: version 0.9.1,
-<https://doi.org/10.5281/zenodo.24069434>. It identifies that source ZIP only,
-not version 0.9.2 or a standalone rendered manuscript. The earlier historical
-archive retains DOI `10.5281/zenodo.21754242`; this metadata does not establish
-its edition, so no software version is inferred for it.
+The [v0.9.1 archive](https://doi.org/10.5281/zenodo.24069434) contains a separate
+source ZIP. The [v0.7.0 working paper](https://doi.org/10.5281/zenodo.21754242),
+published August 2, 2026, contains the PDF `white_line_combined.pdf`.
 
 `CITATION.cff`, `.zenodo.json`, and `docs/manuscript/config.yaml` carry synchronized
 version metadata and separate prior archive references.
