@@ -19,7 +19,7 @@ contributes to a small review instrument and where the translation must stop.
 The operational synthesis is deliberately modest: **locate the record, type the
 limit, model or decline the mechanism, protect refusal, and bound/revisit the
 claim**. Only the last part is partly automated. The current bibliography
-records the edition or DOI used for each claim; `manuscript/01c_scholarship.md`
+records the edition or DOI used for each claim; `docs/manuscript/01c_scholarship.md`
 carries the long-form discussion and the generated `white_scholarship_map`
 figure. Scholarship constrains the design; it does not validate the package or
 turn a state label into an empirical finding.

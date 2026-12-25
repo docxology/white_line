@@ -79,11 +79,16 @@ repository in
 The original four colors are Red, Black, Golden, and White. Current membership
 belongs to the
 [line_set](https://github.com/docxology/line_set) wrapper for declared membership
-and shared framing. [Witness Register](https://github.com/docxology/witness_register)
+and shared framing. The other public instrument repositories are
+[Silver](https://github.com/docxology/silver_line),
+[Violet](https://github.com/docxology/violet_line),
+[Blue](https://github.com/docxology/blue_line),
+[Green](https://github.com/docxology/green_line),
+[Copper](https://github.com/docxology/copper_line), and
+[Iron](https://github.com/docxology/iron_line).
+[Witness Register](https://github.com/docxology/witness_register)
 co-registers reports and relations without aggregation and is not a color.
-Installation and access to optional or access-controlled sources are separate
-from membership. Nothing here imports or depends on a sibling instrument.
-Copper's dimensioned resource accounting does not quantify White's gaps or prove
-fair allocation. Missing recovery evidence can be a White absence; Iron's recorded
-scenario-target comparisons do not promise recovery. Violet, Copper, and Iron
-sources are access-controlled; membership is not source access.
+Installation is separate from membership. Nothing here imports or depends on a
+sibling instrument. Copper's dimensioned resource accounting does not quantify
+White's gaps or prove fair allocation. Missing recovery evidence can be a White
+absence; Iron's recorded scenario-target comparisons do not promise recovery.

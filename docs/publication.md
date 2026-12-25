@@ -30,7 +30,7 @@ published August 2, 2026, contains the PDF `white_line_combined.pdf`.
 
 `CITATION.cff`, `.zenodo.json`, and `docs/manuscript/config.yaml` carry synchronized
 version metadata and separate prior archive references.
-`tests/test_publication_metadata.py` checks version agreement.
+`tests/test_publication_metadata.py` checks version and archive-DOI agreement.
 
 ## Persistent Identifiers and Verification
 
@@ -70,15 +70,20 @@ Current membership belongs to the [Line Set declaration](https://github.com/docx
 The original four-color citation cohort below is
 retained with its already recorded DOI relationships; it is not an exhaustive
 membership or publication inventory. The colorless wrapper `line_set` and
-Witness Register are not colors. Optional or access-controlled source
-availability is separate from membership. Native instruments do not import
+Witness Register are not colors. The other public instrument repositories are
+[Silver](https://github.com/docxology/silver_line),
+[Violet](https://github.com/docxology/violet_line),
+[Blue](https://github.com/docxology/blue_line),
+[Green](https://github.com/docxology/green_line),
+[Copper](https://github.com/docxology/copper_line), and
+[Iron](https://github.com/docxology/iron_line). Native instruments do not import
 siblings. Main deliberately imports published namespace bindings only; Witness
 receives report envelopes by value. The shared report-envelope schema is aligned
 by convention, not a shared runtime dependency.
-Violet, Copper, and Iron sources are access-controlled. Copper records dimensioned
-resource use, outstanding commitments, and attributed burdens, not White
-completeness or fair allocation. Missing recovery evidence can be White absence;
-Iron's recorded scenario-target comparisons do not promise future recovery.
+Copper records dimensioned resource use, outstanding commitments, and attributed
+burdens, not White completeness or fair allocation. Missing recovery evidence can
+be White absence; Iron's recorded scenario-target comparisons do not promise
+future recovery.
 
 | Work | Role | Repository | DOI |
 | --- | --- | --- | --- |

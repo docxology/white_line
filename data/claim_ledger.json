@@ -4,31 +4,15 @@
       "claim_id": "formal.registry_record_count",
       "value": 11,
       "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:30",
+      "source": "docs/manuscript/03b_formalism.md:41",
       "artifact_path": "docs/manuscript/03b_formalism.md",
       "source_tier": "claim_ledger"
     },
     {
-      "claim_id": "formal.definition_6",
+      "claim_id": "formal.structural_check_count",
       "value": 6,
       "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:45",
-      "artifact_path": "docs/manuscript/03b_formalism.md",
-      "source_tier": "claim_ledger"
-    },
-    {
-      "claim_id": "formal.definition_7",
-      "value": 7,
-      "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:50",
-      "artifact_path": "docs/manuscript/03b_formalism.md",
-      "source_tier": "claim_ledger"
-    },
-    {
-      "claim_id": "formal.definition_8",
-      "value": 8,
-      "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:55",
+      "source": "docs/manuscript/03b_formalism.md:112",
       "artifact_path": "docs/manuscript/03b_formalism.md",
       "source_tier": "claim_ledger"
     },
@@ -36,23 +20,7 @@
       "claim_id": "formal.ordered_pair_count",
       "value": 9,
       "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:156",
-      "artifact_path": "docs/manuscript/03b_formalism.md",
-      "source_tier": "claim_ledger"
-    },
-    {
-      "claim_id": "formal.definition_12",
-      "value": 12,
-      "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:97",
-      "artifact_path": "docs/manuscript/03b_formalism.md",
-      "source_tier": "claim_ledger"
-    },
-    {
-      "claim_id": "formal.definition_13",
-      "value": 13,
-      "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:117",
+      "source": "docs/manuscript/03b_formalism.md:233",
       "artifact_path": "docs/manuscript/03b_formalism.md",
       "source_tier": "claim_ledger"
     },
@@ -60,7 +28,7 @@
       "claim_id": "formal.first_decay_transition",
       "value": 91,
       "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:173",
+      "source": "docs/manuscript/03b_formalism.md:253",
       "artifact_path": "docs/manuscript/03b_formalism.md",
       "source_tier": "claim_ledger"
     },
@@ -68,7 +36,7 @@
       "claim_id": "formal.second_decay_transition",
       "value": 121,
       "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:173",
+      "source": "docs/manuscript/03b_formalism.md:253",
       "artifact_path": "docs/manuscript/03b_formalism.md",
       "source_tier": "claim_ledger"
     },
@@ -76,7 +44,7 @@
       "claim_id": "formal.third_decay_transition",
       "value": 181,
       "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:173",
+      "source": "docs/manuscript/03b_formalism.md:253",
       "artifact_path": "docs/manuscript/03b_formalism.md",
       "source_tier": "claim_ledger"
     },
@@ -84,7 +52,7 @@
       "claim_id": "formal.fourth_decay_transition",
       "value": 366,
       "kind": "number",
-      "source": "docs/manuscript/03b_formalism.md:173",
+      "source": "docs/manuscript/03b_formalism.md:253",
       "artifact_path": "docs/manuscript/03b_formalism.md",
       "source_tier": "claim_ledger"
     }

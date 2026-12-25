@@ -295,6 +295,32 @@ def test_derived_geometry_matches_the_last_rendered_latex() -> None:
         )
 
 
+def test_page_metrics_names_the_resolved_geometry_file(tmp_path: Path) -> None:
+    """Diagnostics name the layout that was actually read."""
+
+    manuscript = tmp_path / "docs" / "manuscript"
+    manuscript.mkdir(parents=True)
+    (manuscript / "config.yaml").write_text(
+        "metadata:\n  language: en\n", encoding="utf-8"
+    )
+    with pytest.raises(
+        ValueError,
+        match="docs/manuscript/config.yaml declares no metadata.geometry",
+    ):
+        page_metrics(tmp_path)
+
+    legacy = tmp_path / "legacy"
+    (legacy / "manuscript").mkdir(parents=True)
+    (legacy / "manuscript" / "config.yaml").write_text(
+        "metadata:\n  language: en\n", encoding="utf-8"
+    )
+    with pytest.raises(
+        ValueError,
+        match="manuscript/config.yaml declares no metadata.geometry",
+    ):
+        page_metrics(legacy)
+
+
 def test_page_metrics_refuses_a_geometry_without_margins(tmp_path: Path) -> None:
     """Positive control: a guessed text width would make every number fiction."""
 

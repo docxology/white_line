@@ -13,6 +13,8 @@ authors:
 repository-code: "https://github.com/docxology/white_line"
 url: "https://github.com/docxology/white_line"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24124429"
   - type: url
     value: "https://github.com/docxology/white_line"
 license:
@@ -41,14 +43,15 @@ references:
       - family-names: "Friedman"
         given-names: "Daniel Ari"
     doi: "10.5281/zenodo.24069434"
-    notes: "Previously verified source ZIP only; not a standalone manuscript identifier."
+    notes: "The v0.9.1 archive; contains a separate source ZIP."
   - type: software
     title: "White Line: A Typed Ledger for the Edge of the Claim"
+    version: "0.7.0"
     authors:
       - family-names: "Friedman"
         given-names: "Daniel Ari"
     doi: "10.5281/zenodo.21754242"
-    notes: "Earlier historical archive; its edition is not established by this metadata."
+    notes: "The v0.7.0 working paper, published August 2, 2026; contains the PDF white_line_combined.pdf."
   - type: software
     title: "red_line"
     authors:

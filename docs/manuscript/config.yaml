@@ -5,7 +5,7 @@ paper:
   date: "2026-11-09"
   description: "A typed absence ledger for epistemic gaps, ethical restraint, and contemplative negative space."
   cover:
-    image: "output/figures/white_cover_art.png"
+    image: "../../output/figures/white_cover_art.png"
 
 authors:
   - name: "Daniel Ari Friedman"

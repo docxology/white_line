@@ -79,7 +79,9 @@ including code samples; live citations still determine bibliography membership.
 Numeric manuscript claims that are not already emitted by the package or its
 configuration are registered in `data/claim_ledger.json`. Each row names the
 claim and points to the manuscript source that explains it; the sibling
-template's evidence-registry validator checks those paths during Stage 04.
+template's evidence-registry validator checks those paths during Stage 04, and
+`tests/test_claim_ledger.py` re-derives every value against its live manuscript
+line and the package.
 
 Figure rasterization requires `rsvg-convert` from librsvg on `PATH`; it is a
 system rendering prerequisite, not a runtime package dependency.

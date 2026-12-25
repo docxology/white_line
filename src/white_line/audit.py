@@ -11,7 +11,7 @@ from typing import Any
 
 from .figures.build import artifact_digest
 from .figures.legibility import manuscript_dir
-from .formalism import declared_prefixes, parse_blocks, split_citations
+from .formalism import declared_prefixes, parse_blocks, split_citations, strip_code
 from .invariants import all_ledger_checks
 from .model import AbsenceRecord
 from .registry import WHITE_RECORDS
@@ -359,8 +359,9 @@ def audit_project(
             f"manuscript files lack a labeled H1 section heading: {missing_section_labels}"
         )
     checks["manuscript_section_labels"] = not missing_section_labels
-    referenced_figures = set(FIGURE_REFERENCE_RE.findall(manuscript_text))
-    referenced_labels = set(FIGURE_LABEL_RE.findall(manuscript_text))
+    figure_scan_text = strip_code(manuscript_text)
+    referenced_figures = set(FIGURE_REFERENCE_RE.findall(figure_scan_text))
+    referenced_labels = set(FIGURE_LABEL_RE.findall(figure_scan_text))
     registered_files = {
         filename
         for entry in figure_entries
@@ -379,14 +380,18 @@ def audit_project(
     checks["manuscript_figure_links"] = not link_errors
 
     # Read like every other artifact: a missing file is a reported error, not
-    # an unhandled traceback out of the middle of the audit.
-    try:
-        bibliography = (manuscript_dir(root) / "references.bib").read_text(
-            encoding="utf-8"
-        )
-    except OSError:
-        errors.append("manuscript/references.bib is missing")
-        bibliography = ""
+    # an unhandled traceback out of the middle of the audit. Name the resolved
+    # layout path so both docs/manuscript/ and the earlier manuscript/ fixture
+    # report the file that belongs to them.
+    bibliography = ""
+    if manuscript_root is not None:
+        bibliography_path = manuscript_root / "references.bib"
+        try:
+            bibliography = bibliography_path.read_text(encoding="utf-8")
+        except OSError:
+            errors.append(
+                f"{bibliography_path.relative_to(root).as_posix()} is missing"
+            )
     # ``[@def:kinds]`` parses as a citation but is consumed by the renderer's
     # formalism filter before the bibliography machinery sees it. Partitioning
     # with the filter's own rule keeps a definition label from being reported

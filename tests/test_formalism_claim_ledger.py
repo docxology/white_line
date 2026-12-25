@@ -22,7 +22,7 @@ import re
 from itertools import product
 from pathlib import Path
 
-from white_line.figures.legibility import manuscript_dir
+from white_line.audit import RENDERER_EXCLUDED_MANUSCRIPT_FILES
 from white_line.facets import (
     DisclosureStance,
     EpistemicSettlement,
@@ -30,14 +30,13 @@ from white_line.facets import (
     WitnessFacets,
     project_facets,
 )
+from white_line.figures.legibility import manuscript_dir
+from white_line.formalism import parse_blocks, strip_code
 
 ROOT = Path(__file__).resolve().parent.parent
 MANUSCRIPT = manuscript_dir(ROOT)
 LEDGER = ROOT / "data" / "formalism_claim_ledger.json"
 
-#: A formalism block opener: ``::: {.definition #def:x title="X"}``.
-_BLOCK = re.compile(r"^::: \{(?P<attrs>[^}]*)\}\s*$", re.M)
-_LABEL = re.compile(r"#([a-z]+:[a-z0-9-]+)")
 #: The reference syntax the engine's citation check sees.
 _REFERENCE = re.compile(
     r"\[@((?:def|prop|thm|lem|cor|rem|ax|clm|ex):[a-z0-9-]+)\]"
@@ -45,25 +44,23 @@ _REFERENCE = re.compile(
 
 
 def _body_files() -> list[Path]:
-    """Every manuscript body file except the preamble."""
+    """Every manuscript body file except the preamble and renderer exclusions."""
 
     return [
         path
         for path in sorted(MANUSCRIPT.glob("*.md"))
         if path.name != "preamble.md"
+        and path.name not in RENDERER_EXCLUDED_MANUSCRIPT_FILES
     ]
 
 
 def _declared_labels() -> set[str]:
     """Every formalism-block label declared anywhere in the manuscript."""
 
-    labels: set[str] = set()
-    for path in _body_files():
-        for match in _BLOCK.finditer(path.read_text(encoding="utf-8")):
-            label = _LABEL.search(match.group("attrs"))
-            if label:
-                labels.add(label.group(1))
-    return labels
+    sources = {
+        path.name: path.read_text(encoding="utf-8") for path in _body_files()
+    }
+    return {block.label for block in parse_blocks(sources) if block.label}
 
 
 def _referenced_labels() -> set[str]:
@@ -71,7 +68,7 @@ def _referenced_labels() -> set[str]:
 
     refs: set[str] = set()
     for path in _body_files():
-        refs.update(_REFERENCE.findall(path.read_text(encoding="utf-8")))
+        refs.update(_REFERENCE.findall(strip_code(path.read_text(encoding="utf-8"))))
     return refs
 
 

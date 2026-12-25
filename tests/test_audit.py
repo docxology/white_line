@@ -653,6 +653,33 @@ def test_missing_bibliography_is_reported_not_raised(passing_project: Path) -> N
     assert report["checks"]["bibliography"] is False
 
 
+def test_missing_bibliography_names_the_resolved_docs_layout_path(
+    passing_project: Path,
+) -> None:
+    legacy = passing_project / "manuscript"
+    docs = passing_project / "docs"
+    docs.mkdir()
+    legacy.rename(docs / "manuscript")
+    assert refresh_manifest(passing_project)["passed"]
+    (docs / "manuscript/references.bib").unlink()
+    report = refresh_manifest(passing_project)
+    assert_rejected(report, "docs/manuscript/references.bib is missing")
+
+
+def test_fenced_figure_example_is_ignored(passing_project: Path) -> None:
+    manuscript = passing_project / "manuscript/01_minimal.md"
+    manuscript.write_text(
+        manuscript.read_text(encoding="utf-8")
+        + "\n```markdown\n"
+        + "![Example](../output/figures/ghost.png){#fig:ghost width=100%}\n"
+        + "```\n",
+        encoding="utf-8",
+    )
+    report = refresh_manifest(passing_project)
+    assert report["passed"], report
+    assert report["checks"]["manuscript_figure_links"] is True
+
+
 def test_uncited_bibliography_entry_is_rejected(passing_project: Path) -> None:
     bibliography = passing_project / "manuscript/references.bib"
     bibliography.write_text(

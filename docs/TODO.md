@@ -54,12 +54,12 @@ verbatim below; current prose uses American English (for example, “labeled”)
 - The registry is source-configured in Python. Moving it to an editable data
   file requires a separate validation and provenance contract (same ladder as the
   sibling instruments).
-- Public release: `v0.8.0` shipped a tagged repository release with a release
-  packet and compatible publication validation (`docs/releases/`), and
-  `CITATION.cff`, `.zenodo.json`, and `docs/publication.md` carry the citation
-  workflow. Still open: reserving and minting the next Zenodo version DOI
-  using the reserve-first procedure, which the release packet records as
-  pending.
+- Public release: `v0.9.2` shipped a tagged GitHub release and a verified Zenodo
+  source ZIP (DOI `10.5281/zenodo.24124429`; see `docs/publication.md` and
+  `docs/releases/README.md`). The earlier `v0.8.0` release packet remains
+  historical. No next-version reservation is pending for this edition; future
+  releases still require current owner authority and separately verified archive
+  contents before assigning an identifier.
 
 ## Standing discipline
 

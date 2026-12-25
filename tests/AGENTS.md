@@ -19,9 +19,10 @@ contracts.
 - `test_figure_legibility.py` — printed text size and page-fit constraints
 - `test_manuscript_bindings.py` — bibliography identity and reference integrity
 - `test_formalism.py` — formalism block parsing, prefixes, citation split
+- `test_claim_ledger.py` — the numeric manuscript claim ledger re-derived from manuscript and package
 - `test_formalism_claim_ledger.py` — the formalism claim ledger re-derived from manuscript and package
 - `test_audit.py` — audit_project gate checks
-- `test_publication_metadata.py` — publication metadata across config and package
+- `test_publication_metadata.py` — publication metadata across config, citation, Zenodo, and package
 - `test_scripts_cli.py` — every read-only script passes on good input
 - `test_standalone.py` — the package works without sibling repos
 - `test_review_binding.py` — witness consumers reject a registry the report is not bound to

@@ -77,21 +77,20 @@ a relative path and never by an import:
 | Red Line | <https://github.com/docxology/red_line> | the personal security boundary and explicit No document |
 | Black Line | <https://github.com/docxology/black_line> | strong practice |
 | Golden Line | <https://github.com/docxology/golden_line> | aspiration |
-| Silver Line | <https://github.com/docxology/line_set> (membership reference) | memory, custody, succession, and deliberate lapse/release |
-| Violet Line | <https://github.com/docxology/line_set> (membership reference) | affected-party consent; missing consent is never inferred |
-| Blue Line | <https://github.com/docxology/line_set> (membership reference) | ongoing stewardship |
-| Green Line | <https://github.com/docxology/line_set> (membership reference) | capacity under cultivation, not competence certification |
-| Copper Line | <https://github.com/docxology/line_set> (membership reference; access-controlled source) | dimensioned finite resource use, outstanding commitments, and attributed burdens |
-| Iron Line | <https://github.com/docxology/line_set> (membership reference; access-controlled source) | recorded recovery exercises compared with scenario-specific targets |
+| Silver Line | <https://github.com/docxology/silver_line> | memory, custody, succession, and deliberate lapse/release |
+| Violet Line | <https://github.com/docxology/violet_line> | affected-party consent; missing consent is never inferred |
+| Blue Line | <https://github.com/docxology/blue_line> | ongoing stewardship |
+| Green Line | <https://github.com/docxology/green_line> | capacity under cultivation, not competence certification |
+| Copper Line | <https://github.com/docxology/copper_line> | dimensioned finite resource use, outstanding commitments, and attributed burdens |
+| Iron Line | <https://github.com/docxology/iron_line> | recorded recovery exercises compared with scenario-specific targets |
 | `line_set` | <https://github.com/docxology/line_set> | the thin reader that declares the set and carries its shared framing |
 | Witness Register | <https://github.com/docxology/witness_register> | co-registration of reports and relations, without aggregation; not a color |
 
-Membership is declared independently of local installation and source access.
-Optional or access-controlled instrument sources may not be available to every
-reader; the wrapper reference is not a claim of public source availability.
-Violet, Copper, and Iron sources are access-controlled. Copper does not quantify
-White's gaps or prove fair allocation. Missing recovery evidence can be a White
-absence; Iron's target comparisons do not promise future recovery.
+Membership is declared independently of local installation: each companion is
+its own public repository, and the wrapper reference is not a dependency.
+Copper does not quantify White's gaps or prove fair allocation. Missing recovery
+evidence can be a White absence; Iron's target comparisons do not promise future
+recovery.
 
 White Line copies none of their prose, registries, or implementation modules,
 and defers to none of them. Their absence changes nothing about what this

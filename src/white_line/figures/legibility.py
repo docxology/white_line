@@ -141,10 +141,12 @@ def page_metrics(project_root: Path) -> PageMetrics:
             model, and would therefore report wrongly rather than not at all.
     """
 
-    config = (manuscript_dir(project_root) / "config.yaml").read_text(encoding="utf-8")
+    config_path = manuscript_dir(project_root) / "config.yaml"
+    config = config_path.read_text(encoding="utf-8")
     geometry_match = _GEOMETRY_RE.search(config)
     if geometry_match is None:
-        raise ValueError("manuscript/config.yaml declares no metadata.geometry")
+        relative = config_path.relative_to(project_root.resolve()).as_posix()
+        raise ValueError(f"{relative} declares no metadata.geometry")
     margins = _margins(geometry_match.group(1))
     fraction_match = _HEIGHT_FRACTION_RE.search(config)
     fraction = (

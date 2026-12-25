@@ -16,12 +16,12 @@ MAX_CANVAS_WIDTH = 1600
 #:
 #: Derivation, reproduced by ``tests/test_figure_legibility.py`` from the
 #: rendered geometry rather than asserted here: the manuscript's text block is
-#: ``\textwidth`` = 7.66 in wide (letter paper less the 0.42 in side margins
+#: ``\textwidth`` = 7.84 in wide (letter paper less the 0.33 in side margins
 #: declared in ``docs/manuscript/config.yaml``). A plate embedded at ``width=100%``
 #: on a ``MAX_CANVAS_WIDTH``-unit canvas renders one canvas unit at
-#: ``7.66 / 1600`` in, so an ``N``-unit label renders at
-#: ``N * 7.66 * 72 / 1600`` = ``N * 0.3447`` pt. A floor of 18 units therefore
-#: renders at 6.20 pt, just above the 6 pt legibility gate. Anything below this
+#: ``7.84 / 1600`` in, so an ``N``-unit label renders at
+#: ``N * 7.84 * 72 / 1600`` = ``N * 0.3528`` pt. A floor of 18 units therefore
+#: renders at 6.35 pt, just above the 6 pt legibility gate. Anything below this
 #: floor was unreadable in print: the shipped figures previously bottomed out
 #: at 3.39 pt.
 #:

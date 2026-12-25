@@ -24,6 +24,7 @@
     "open science"
   ],
   "related_identifiers": [
+    {"identifier": "10.5281/zenodo.24124429", "relation": "references", "scheme": "doi"},
     {"identifier": "10.5281/zenodo.24069434", "relation": "references", "scheme": "doi"},
     {"identifier": "10.5281/zenodo.21754242", "relation": "references", "scheme": "doi"},
     {
@@ -43,6 +44,36 @@
     },
     {
       "identifier": "https://github.com/docxology/golden_line",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/docxology/silver_line",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/docxology/violet_line",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/docxology/blue_line",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/docxology/green_line",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/docxology/copper_line",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/docxology/iron_line",
       "relation": "isPartOf",
       "scheme": "url"
     },
@@ -82,5 +113,5 @@
       "scheme": "doi"
     }
   ],
-  "notes": "White Line is a peer instrument whose current membership belongs to https://github.com/docxology/line_set; the original four were Red, Black, Golden, and White. The colorless reader and Witness Register are not colors. Copper resource accounting does not quantify White gaps or prove fair allocation; missing recovery evidence can be White absence, while Iron recorded recovery target comparisons do not promise future recovery. Violet, Copper, and Iron sources are access-controlled. Five existing sibling DOI relationships are retained historical identities, not an exhaustive inventory. Membership is not source access. Previously verified source archive: 0.9.1, DOI 10.5281/zenodo.24069434; identifies that source ZIP only, not a standalone manuscript. DOI 10.5281/zenodo.21754242 remains an earlier historical archive reference. This metadata cites later source through its repository until that exact edition/object is independently verified."
+  "notes": "White Line is a peer instrument whose current membership belongs to https://github.com/docxology/line_set; the original four were Red, Black, Golden, and White. The colorless reader and Witness Register are not colors. The public peer repositories for the other current instruments are https://github.com/docxology/silver_line, https://github.com/docxology/violet_line, https://github.com/docxology/blue_line, https://github.com/docxology/green_line, https://github.com/docxology/copper_line, and https://github.com/docxology/iron_line. Copper resource accounting does not quantify White gaps or prove fair allocation; missing recovery evidence can be White absence, while Iron recorded recovery target comparisons do not promise future recovery. Five existing sibling DOI relationships are retained historical identities, not an exhaustive inventory. Verified source archive: 0.9.2, DOI 10.5281/zenodo.24124429; identifies the v0.9.2 source ZIP only, not a standalone manuscript. The v0.9.1 archive, DOI 10.5281/zenodo.24069434, contains a separate source ZIP. The v0.7.0 working paper, DOI 10.5281/zenodo.21754242, published August 2, 2026, contains the PDF white_line_combined.pdf."
 }
