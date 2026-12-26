@@ -1,5 +1,7 @@
 """Public White Line API."""
 
+__version__ = "0.9.2"
+
 from .analysis import (
     ASSERTABLE_STATES,
     DecayPoint,
@@ -148,7 +150,7 @@ from .serialization import (
     registry_manifest,
     report_digest,
 )
-from .version import LEDGER_VERSION, LEDGER_VERSION_DIGEST, __version__
+from .version import LEDGER_VERSION, LEDGER_VERSION_DIGEST
 from .worked_examples import (
     EXPIRY_AS_OF,
     EXPIRY_DEMONSTRATION_NOTE,
