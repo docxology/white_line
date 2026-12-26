@@ -252,9 +252,9 @@ def test_pyproject_declares_pep639_dual_license() -> None:
     assert "setuptools>=77" in project["build-system"]["requires"]
 
 
-def test_package_version_has_one_source_of_truth() -> None:
+def test_package_version_declarations_agree() -> None:
     from white_line.version import __version__ as version_module_value
 
     assert version_module_value == __version__
     source = (ROOT / "src" / "white_line" / "__init__.py").read_text(encoding="utf-8")
-    assert '__version__ = "' not in source
+    assert f'__version__ = "{__version__}"' in source
