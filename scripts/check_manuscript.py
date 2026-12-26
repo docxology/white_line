@@ -3,6 +3,7 @@
 
 Usage:
   python scripts/check_manuscript.py --root .
+  python scripts/check_manuscript.py --root . --validate-only
   python scripts/check_manuscript.py --root . --render
   python scripts/check_manuscript.py --root . --check-render
 """
@@ -363,6 +364,7 @@ def main(argv: list[str] | None = None) -> int:
         "--root", type=Path, default=Path(__file__).resolve().parents[1]
     )
     parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--validate-only", action="store_true")
     parser.add_argument("--render", action="store_true")
     parser.add_argument("--check-render", action="store_true")
     args = parser.parse_args(argv)

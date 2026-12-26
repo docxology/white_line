@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- Repository-standard documentation and verification work: restored API
+  reference links, generated a canonical `white_line` API index with
+  `scripts/build_api_docs.py`, declared dual MIT/CC-BY-4.0 license metadata,
+  and synced the standard CI job against the locked uv environment.
+- Reject surrogate code points in registry text and envelope non-claims with
+  named validation errors, and make `white_line.version` the single source of
+  the package `__version__`.
+
 ## 0.9.2 — 2026-11-09
 
 - Size intake cards from their actual text baselines and mask horizon-label

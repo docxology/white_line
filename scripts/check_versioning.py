@@ -86,13 +86,14 @@ def package_version(
             else []
         )
     for candidate in candidates:
-        init = candidate / "__init__.py"
-        if init.is_file():
-            match = _PACKAGE_VERSION.search(
-                init.read_text(encoding="utf-8", errors="replace")
-            )
-            if match:
-                return candidate.name, match.group(1)
+        for filename in ("__init__.py", "version.py"):
+            module = candidate / filename
+            if module.is_file():
+                match = _PACKAGE_VERSION.search(
+                    module.read_text(encoding="utf-8", errors="replace")
+                )
+                if match:
+                    return candidate.name, match.group(1)
     return None, None
 
 

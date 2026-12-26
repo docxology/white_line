@@ -81,6 +81,9 @@ def _nonblank_scalar(value: object, where: str, errors: list[str]) -> str | None
     if not isinstance(value, str):
         errors.append(f"{where} must be a string, got {type(value).__name__}")
         return None
+    if any(0xD800 <= ord(character) <= 0xDFFF for character in value):
+        errors.append(f"{where} must contain only Unicode scalar values")
+        return None
     if not value.strip():
         errors.append(f"{where} must not be blank")
         return None

@@ -55,7 +55,7 @@ def _is_public(name: str) -> bool:
 
 
 def _module_label(path: Path, root: Path, package_root: Path) -> str:
-    rel = path.relative_to(package_root.parent if package_root.name == "src" else root)
+    rel = path.relative_to(package_root.parent)
     parts = list(rel.with_suffix("").parts)
     if parts and parts[-1] == "__init__":
         parts = parts[:-1]
@@ -113,6 +113,23 @@ def _detected_packages(root: Path) -> list[str]:
     return packages
 
 
+def _public_exports(tree: ast.Module) -> list[str]:
+    for node in tree.body:
+        if (
+            isinstance(node, ast.Assign)
+            and len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id == "__all__"
+        ):
+            try:
+                value = ast.literal_eval(node.value)
+            except (ValueError, SyntaxError):
+                return []
+            if isinstance(value, (list, tuple)):
+                return sorted(str(item) for item in value if isinstance(item, str))
+    return []
+
+
 def _render_module(
     path: Path, root: Path, package_root: Path, version: str | None
 ) -> tuple[str, list[str]]:
@@ -124,6 +141,16 @@ def _render_module(
     module_label = _module_label(path, root, package_root)
     doc = _summary(tree)
     lines = [f"## `{module_label}`", "", doc or "No module docstring.", ""]
+    exports = _public_exports(tree)
+    if exports:
+        lines.extend(
+            [
+                "### Public exports",
+                "",
+                ", ".join(f"`{name}`" for name in exports),
+                "",
+            ]
+        )
     classes = [
         n for n in tree.body if isinstance(n, ast.ClassDef) and _is_public(n.name)
     ]
@@ -175,10 +202,25 @@ def _render_module(
     return "\n".join(lines), [module_label]
 
 
+def _project_name(root: Path, packages: list[str]) -> str:
+    path = root / "pyproject.toml"
+    if path.is_file():
+        try:
+            data = tomllib.loads(path.read_text(encoding="utf-8"))
+        except (OSError, tomllib.TOMLDecodeError):
+            data = {}
+        project = data.get("project") if isinstance(data.get("project"), dict) else {}
+        name = project.get("name") if isinstance(project, dict) else None
+        if isinstance(name, str) and name.strip():
+            return name.strip()
+    return packages[0] if packages else root.name
+
+
 def generate(
     root: Path, packages: list[str], source: str | None, version: str | None
 ) -> str:
     roots = _package_roots(root, packages, source)
+    name = _project_name(root, packages)
     records: list[tuple[str, str]] = []
     for package_root in roots:
         for path in sorted(package_root.rglob("*.py")):
@@ -189,7 +231,7 @@ def generate(
                 records.append((labels[0], rendered))
     records.sort(key=lambda item: item[0])
     lines = [
-        f"# API Reference — `{root.name}`",
+        f"# API Reference — `{name}`",
         "",
         _HEADER,
         f"Package version: `{version or 'unknown'}`",
@@ -229,11 +271,7 @@ def main(argv: list[str] | None = None) -> int:
             version = (data.get("project") or {}).get("version")
         except (OSError, tomllib.TOMLDecodeError):
             version = None
-    # Present the repository name rather than a worktree directory name.
-    display_name = root.name.removeprefix("compliance-")
-    content = generate(root, packages, args.source, version).replace(
-        f"# API Reference — `{root.name}`", f"# API Reference — `{display_name}`", 1
-    )
+    content = generate(root, packages, args.source, version)
     index = root / "docs" / "api" / "index.md"
     if args.check:
         if not index.is_file() or index.read_text(encoding="utf-8") != content:

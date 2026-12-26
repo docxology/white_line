@@ -1,6 +1,6 @@
 """Public White Line API."""
 
-__version__ = "0.9.2"
+from .version import __version__
 
 from .analysis import (
     ASSERTABLE_STATES,

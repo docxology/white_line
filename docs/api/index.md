@@ -7,49 +7,57 @@ Package version: `0.9.2`
 
 ## Modules
 
-- `src.white_line`
-- `src.white_line.analysis`
-- `src.white_line.assessor`
-- `src.white_line.audit`
-- `src.white_line.binding`
-- `src.white_line.dates`
-- `src.white_line.envelope`
-- `src.white_line.facets`
-- `src.white_line.figures`
-- `src.white_line.figures.build`
-- `src.white_line.figures.canvas`
-- `src.white_line.figures.legibility`
-- `src.white_line.figures.metrics`
-- `src.white_line.figures.palette`
-- `src.white_line.figures.plates`
-- `src.white_line.figures.plates.contract`
-- `src.white_line.figures.plates.distributions`
-- `src.white_line.figures.plates.evidence`
-- `src.white_line.figures.plates.inspection`
-- `src.white_line.figures.plates.overview`
-- `src.white_line.formalism`
-- `src.white_line.invariants`
-- `src.white_line.links`
-- `src.white_line.model`
-- `src.white_line.model.kinds`
-- `src.white_line.model.records`
-- `src.white_line.model.reports`
-- `src.white_line.models`
-- `src.white_line.protocol`
-- `src.white_line.registry`
-- `src.white_line.returns`
-- `src.white_line.serialization`
-- `src.white_line.version`
-- `src.white_line.worked_examples`
+- `white_line`
+- `white_line.analysis`
+- `white_line.assessor`
+- `white_line.audit`
+- `white_line.binding`
+- `white_line.dates`
+- `white_line.envelope`
+- `white_line.facets`
+- `white_line.figures`
+- `white_line.figures.build`
+- `white_line.figures.canvas`
+- `white_line.figures.legibility`
+- `white_line.figures.metrics`
+- `white_line.figures.palette`
+- `white_line.figures.plates`
+- `white_line.figures.plates.contract`
+- `white_line.figures.plates.distributions`
+- `white_line.figures.plates.evidence`
+- `white_line.figures.plates.inspection`
+- `white_line.figures.plates.overview`
+- `white_line.formalism`
+- `white_line.invariants`
+- `white_line.links`
+- `white_line.model`
+- `white_line.model.kinds`
+- `white_line.model.records`
+- `white_line.model.reports`
+- `white_line.models`
+- `white_line.protocol`
+- `white_line.registry`
+- `white_line.returns`
+- `white_line.serialization`
+- `white_line.version`
+- `white_line.worked_examples`
 
-## `src.white_line`
+## `white_line`
 
 Public White Line API.
 
+### Public exports
 
-## `src.white_line.analysis`
+`ACCEPT_BOUNDARY_RESTATED`, `ACCEPT_OPEN_IS_HONEST`, `ACCEPT_SCOPE_IS_EXPLICIT`, `ACCEPT_USABLE_DATE`, `ASSERTABLE_STATES`, `AbsenceFinding`, `AbsenceKind`, `AbsenceObservation`, `AbsenceRecord`, `AbsenceState`, `DecayPoint`, `DefectProbe`, `DisclosureStance`, `ENVELOPE_SCHEMA`, `EXPIRY_AS_OF`, `EXPIRY_DEMONSTRATION_NOTE`, `EpistemicSettlement`, `ExpiryEntry`, `FIGURE_PLATES`, `FORMALISM_PREFIXES`, `FORMALISM_TITLES`, `FigurePlate`, `FormalismBlock`, `GENERATED_FIGURES_BUILD_COMMAND`, `GENERATED_FIGURES_MANIFEST`, `GeneratedFigureManifest`, `IntakeCode`, `IntakeEvent`, `LEDGER_VERSION`, `LEDGER_VERSION_DIGEST`, `LedgerCheck`, `REASON_NAMED`, `REASON_NOT_RECORDED`, `REASON_UNBOUNDED_WITHHOLDING`, `REASON_UNRESOLVED`, `REASON_WITHHELD`, `REGISTRY_DATA_RESOURCE`, `REGISTRY_DATA_SCHEMA`, `REPORT_SCHEMA`, `RETURN_BOUNDARY_CONFIRMATION`, `RETURN_BOUND_OR_REASON`, `RETURN_CONTRACT_SCHEMA`, `RETURN_DATED_NAMING`, `RETURN_FRESH_NAMING`, `RETURN_OBSERVATION_OR_SCOPE`, `RegistryData`, `RegistryValidationError`, `ReportEnvelope`, `ReturnContract`, `ReviewAction`, `ReviewDirective`, `SCOPE_AND_NONCLAIMS`, `SCORING_REASONS`, `SET_ASIDE_CODES`, `ScoringProbe`, `TRIGGER_BOUNDARY_CYCLE`, `TRIGGER_HORIZON`, `TRIGGER_NO_OBSERVATION`, `TRIGGER_OPEN_QUESTION`, `TRIGGER_UNDATED_NAMING`, `TemporalStatus`, `UNDATED_OBJECT_NOTE`, `WHITE_LINE_ID`, `WHITE_RECORDS`, `WORKED_AS_OF`, `WhiteReport`, `WitnessFacets`, `__version__`, `all_ledger_checks`, `assess_absence`, `audit_project`, `build_figures`, `canonical_envelope`, `canonical_registry`, `canonical_report`, `caution_rank`, `coerce_date`, `coerce_review_date`, `coverage_matrix`, `decay_timeline`, `decay_transition_offsets`, `declared_prefixes`, `defect_registries`, `digest_inputs`, `directive_for_finding`, `docs_link_report`, `envelope_digest`, `envelope_matches_report`, `events_tally`, `expiry_horizon`, `expiry_observations`, `expiry_report`, `fields_are_inhabited`, `figure_link_errors`, `finding_facets`, `hand_written_numbers`, `horizons_are_positive`, `ids_are_canonical_slugs`, `ids_are_distinct`, `intake_reachability_battery`, `invariant_defect_battery`, `kinds_are_valid_and_covered`, `ledger_sound`, `load_generated_figure_manifest`, `load_registry_data`, `manifest_blocking_errors`, `parse_blocks`, `project_facets`, `read_manuscript`, `reconciliation_matrix`, `record_ids`, `records_by_kind`, `registry_digest`, `registry_manifest`, `render_dependent_error`, `report_digest`, `report_envelope`, `report_facets`, `requires_follow_up`, `return_contracts`, `return_matches_contract`, `review_action_for_state`, `review_directives`, `scoring_branch_battery`, `scoring_branch_observations`, `serialization_is_stable`, `source_blocking_errors`, `split_citations`, `strip_code`, `usable_observation_date`, `validate_envelope_contract`, `validate_generated_figure_manifest`, `validate_registry_document`, `worked_intake_observations`, `worked_report`, `write_source_manifest`
+
+
+## `white_line.analysis`
 
 Descriptive analyses over the assessment contract: sweeps and tables.
+
+### Public exports
+
+`ASSERTABLE_STATES`, `DecayPoint`, `ExpiryEntry`, `coverage_matrix`, `decay_timeline`, `decay_transition_offsets`, `events_tally`, `expiry_horizon`, `reconciliation_matrix`
 
 ### Classes
 
@@ -73,7 +81,7 @@ One current dated naming, positioned against its review horizon.
 | `expiry_horizon` | `expiry_horizon(report, records)` | List current dated ``NAMED`` findings nearest their review boundary. |
 
 
-## `src.white_line.assessor`
+## `white_line.assessor`
 
 Staged absence assessment: intake, reconciliation, then a typed ledger.
 
@@ -84,9 +92,13 @@ Staged absence assessment: intake, reconciliation, then a typed ledger.
 | `assess_absence` | `assess_absence(observations, records, as_of)` | Return a typed absence ledger; it does not infer why something is absent. |
 
 
-## `src.white_line.audit`
+## `white_line.audit`
 
 Check that White Line source and rendered artifacts agree.
+
+### Public exports
+
+`BIBLIOGRAPHY_ENTRY_RE`, `FIGURE_LABEL_RE`, `FIGURE_REFERENCE_RE`, `MANIFEST_STALE_ERROR`, `RENDERER_EXCLUDED_MANUSCRIPT_FILES`, `SECTION_LABEL_RE`, `audit_project`, `digest_inputs`, `figure_link_errors`, `manifest_blocking_errors`, `write_source_manifest`
 
 ### Functions
 
@@ -101,7 +113,7 @@ Check that White Line source and rendered artifacts agree.
 | `write_source_manifest` | `write_source_manifest(project_root, report)` | Write the source fingerprint returned by an audit. |
 
 
-## `src.white_line.binding`
+## `white_line.binding`
 
 No module docstring.
 
@@ -112,9 +124,13 @@ No module docstring.
 | `validate_report_registry` | `validate_report_registry(report, records)` |  |
 
 
-## `src.white_line.dates`
+## `white_line.dates`
 
 Date coercion at the ledger's explicit review boundaries.
+
+### Public exports
+
+`UNDATED_OBJECT_NOTE`, `coerce_date`, `coerce_review_date`, `usable_observation_date`
 
 ### Functions
 
@@ -125,9 +141,13 @@ Date coercion at the ledger's explicit review boundaries.
 | `usable_observation_date` | `usable_observation_date(raw, review_date)` | Resolve an ``observed_on`` value for staleness accounting. |
 
 
-## `src.white_line.envelope`
+## `white_line.envelope`
 
 The common report envelope White Line exports for co-registration.
+
+### Public exports
+
+`ENVELOPE_SCHEMA`, `ReportEnvelope`, `SCOPE_AND_NONCLAIMS`, `WHITE_LINE_ID`, `canonical_envelope`, `envelope_digest`, `envelope_matches_report`, `report_envelope`, `validate_envelope_contract`
 
 ### Classes
 
@@ -146,9 +166,13 @@ One instrument's complete report, referenced without reinterpretation.
 | `envelope_matches_report` | `envelope_matches_report(envelope, report)` | Return whether an envelope still points at exactly this report. |
 
 
-## `src.white_line.facets`
+## `white_line.facets`
 
 Factor a finding's single caution-ordered state into typed facets.
+
+### Public exports
+
+`DisclosureStance`, `EpistemicSettlement`, `TemporalStatus`, `WitnessFacets`, `finding_facets`, `project_facets`, `report_facets`
 
 ### Classes
 
@@ -177,14 +201,22 @@ One finding's state, factored into its three recorded dimensions.
 | `report_facets` | `report_facets(report, records)` | Factor every finding in a report, in the report's registry order. |
 
 
-## `src.white_line.figures`
+## `white_line.figures`
 
 Expose deterministic figure building without making observational claims.
 
+### Public exports
 
-## `src.white_line.figures.build`
+`FIGURE_PLATES`, `FigurePlate`, `build_figures`
+
+
+## `white_line.figures.build`
 
 Write White Line figure artifacts without adding assessment semantics.
+
+### Public exports
+
+`RSVG_CONVERT`, `artifact_digest`, `build_figures`
 
 ### Functions
 
@@ -194,9 +226,13 @@ Write White Line figure artifacts without adding assessment semantics.
 | `build_figures` | `build_figures(project_root)` | Build the deterministic SVG, PNG, and registry artifacts. |
 
 
-## `src.white_line.figures.canvas`
+## `white_line.figures.canvas`
 
 Provide small SVG primitives without assigning meaning to a plate.
+
+### Public exports
+
+`MAX_CANVAS_WIDTH`, `MIN_TEXT_SIZE`, `escape_text`, `marker`, `open_canvas`, `rect`, `text`, `wrap_lines`
 
 ### Functions
 
@@ -210,9 +246,13 @@ Provide small SVG primitives without assigning meaning to a plate.
 | `open_canvas` | `open_canvas(width, height)` | Open a standard White Line SVG canvas. |
 
 
-## `src.white_line.figures.legibility`
+## `white_line.figures.legibility`
 
 Derive how large a plate's smallest label prints on the rendered page.
+
+### Public exports
+
+`DEFAULT_FIGURE_HEIGHT_FRACTION`, `MINIMUM_POINT_SIZE`, `PAPER_HEIGHT_INCHES`, `PAPER_WIDTH_INCHES`, `PageMetrics`, `embedded_figure_widths`, `observed_latex_geometry`, `page_metrics`, `plate_rendered_width_inches`, `point_size`
 
 ### Classes
 
@@ -232,9 +272,13 @@ The page-side inputs to a figure's rendered size.
 | `observed_latex_geometry` | `observed_latex_geometry(project_root)` | Read the geometry the last render actually used, or ``None``. |
 
 
-## `src.white_line.figures.metrics`
+## `white_line.figures.metrics`
 
 Measure figure text and read rendered plates back for inspection.
+
+### Public exports
+
+`Label`, `advance_width`, `png_pixel_size`, `read_labels`, `svg_canvas_size`
 
 ### Classes
 
@@ -256,14 +300,22 @@ One ``<text>`` element read back out of a rendered plate.
 | `png_pixel_size` | `png_pixel_size(path)` | Return a PNG's pixel dimensions straight from its IHDR chunk. |
 
 
-## `src.white_line.figures.palette`
+## `white_line.figures.palette`
 
 Define figure colors and display maps without assessing ledger records.
 
+### Public exports
 
-## `src.white_line.figures.plates`
+`CHARCOAL`, `CREAM`, `DATED_INPUT_GLOSS`, `INK`, `INTAKE_SET_ASIDE_GLOSS`, `KIND_COLOR`, `KIND_GLOSS`, `KIND_GUARD`, `KIND_MARKER`, `KIND_TITLE`, `LINE`, `MATCH_STAGE_GLOSS`, `MUTED`, `OCHRE`, `PANEL`, `PAPER`, `SIENNA`, `STATE_COLOR`, `STATE_GLOSS`, `TEAL`, `VIOLET`, `WHITE`
+
+
+## `white_line.figures.plates`
 
 Register White Line figure plates without interpreting their contents.
+
+### Public exports
+
+`FIGURE_PLATES`, `FigurePlate`
 
 ### Classes
 
@@ -272,7 +324,7 @@ Register White Line figure plates without interpreting their contents.
 Describe one generated plate and its declared provenance.
 
 
-## `src.white_line.figures.plates.contract`
+## `white_line.figures.plates.contract`
 
 Render contract plates without changing the review protocol.
 
@@ -285,7 +337,7 @@ Render contract plates without changing the review protocol.
 | `review_protocol` | `review_protocol()` | Draw the bounded follow-up action assigned to each ledger state. |
 
 
-## `src.white_line.figures.plates.distributions`
+## `white_line.figures.plates.distributions`
 
 Render derived distribution plates without creating analysis results.
 
@@ -298,9 +350,13 @@ Render derived distribution plates without creating analysis results.
 | `distribution_panels` | `distribution_panels()` | Draw ``events_tally`` and ``coverage_matrix`` for one worked report. |
 
 
-## `src.white_line.figures.plates.evidence`
+## `white_line.figures.plates.evidence`
 
 Render the plates that show a contract being exercised, not described.
+
+### Public exports
+
+`battery_facet_cells`, `facets_lattice`, `invariant_battery`, `reason_trail`
 
 ### Functions
 
@@ -312,9 +368,13 @@ Render the plates that show a contract being exercised, not described.
 | `facets_lattice` | `facets_lattice()` | Draw every facet combination and the state ``project_facets`` returns. |
 
 
-## `src.white_line.figures.plates.inspection`
+## `white_line.figures.plates.inspection`
 
 Render inspection plates: the refresh queue, horizon dispersion, and battery.
+
+### Public exports
+
+`expiry_queue`, `horizon_dispersion`, `intake_reachability`, `omitted_namings`
 
 ### Functions
 
@@ -326,7 +386,7 @@ Render inspection plates: the refresh queue, horizon dispersion, and battery.
 | `intake_reachability` | `intake_reachability()` | Draw the intake battery: one row per code, input beside typed note. |
 
 
-## `src.white_line.figures.plates.overview`
+## `white_line.figures.plates.overview`
 
 Render overview plates without extending the ledger's assessment semantics.
 
@@ -343,9 +403,13 @@ Render overview plates without extending the ledger's assessment semantics.
 | `review_atlas` | `review_atlas()` | Draw one compact view of the registry, assessor, and review loop. |
 
 
-## `src.white_line.formalism`
+## `white_line.formalism`
 
 Read the manuscript's fenced formalism blocks and the references to them.
+
+### Public exports
+
+`FORMALISM_PREFIXES`, `FORMALISM_TITLES`, `FormalismBlock`, `declared_prefixes`, `hand_written_numbers`, `parse_blocks`, `read_manuscript`, `split_citations`, `strip_code`
 
 ### Classes
 
@@ -369,7 +433,7 @@ One fenced formalism block as the source declares it.
 | `read_manuscript` | `read_manuscript(manuscript_dir)` | Return every manuscript source file's text, keyed by file name. |
 
 
-## `src.white_line.invariants`
+## `white_line.invariants`
 
 Structural soundness checks over the White Line absence ledger.
 
@@ -399,9 +463,13 @@ One structural check shown rejecting the defect it guards against.
 | `invariant_defect_battery` | `invariant_defect_battery(records, registries)` | Run every check over the live registry and over its planted defect. |
 
 
-## `src.white_line.links`
+## `white_line.links`
 
 Check repository-relative Markdown links with a generated-figure allowlist.
+
+### Public exports
+
+`GENERATED_FIGURES_BUILD_COMMAND`, `GENERATED_FIGURES_DIRECTORY`, `GENERATED_FIGURES_GENERATOR`, `GENERATED_FIGURES_MANIFEST`, `GENERATED_FIGURES_SCHEMA`, `GeneratedFigureManifest`, `LINKS_REPORT_SCHEMA`, `MARKDOWN_LINK_RE`, `SCHEME_RE`, `SKIP_DIRECTORIES`, `docs_link_report`, `load_generated_figure_manifest`, `relative_link_targets`, `source_markdown_files`, `validate_generated_figure_manifest`
 
 ### Classes
 
@@ -425,12 +493,16 @@ Validated declaration of figures produced by ``scripts/build_figures.py``.
 | `docs_link_report` | `docs_link_report(project_root)` | Audit relative Markdown links and generated-figure prerequisites. |
 
 
-## `src.white_line.model`
+## `white_line.model`
 
 Typed model for the White Line absence ledger.
 
+### Public exports
 
-## `src.white_line.model.kinds`
+`AbsenceFinding`, `AbsenceKind`, `AbsenceObservation`, `AbsenceRecord`, `AbsenceState`, `IntakeCode`, `IntakeEvent`, `SET_ASIDE_CODES`, `WhiteReport`, `caution_rank`
+
+
+## `white_line.model.kinds`
 
 Enumerated kinds and states for the White Line absence ledger.
 
@@ -451,7 +523,7 @@ The ledger state assigned to a record at review time.
 | `caution_rank` | `caution_rank(state)` | Order states by caution; conflicts resolve toward the higher rank. |
 
 
-## `src.white_line.model.records`
+## `white_line.model.records`
 
 The absence record type: one named, bounded gap the ledger tracks.
 
@@ -466,7 +538,7 @@ One category of absence the ledger asks a reviewer to look for.
 | `canonical` | `canonical(self)` | Return the stable, serialization-ready form of the record. |
 
 
-## `src.white_line.model.reports`
+## `white_line.model.reports`
 
 Observation, intake-event, finding, and report types.
 
@@ -501,12 +573,16 @@ A typed absence ledger plus notes about input handling.
 | `set_aside_count` | `set_aside_count(self)` | Count inputs that intake refused, in the intake stage's narrow sense. |
 
 
-## `src.white_line.models`
+## `white_line.models`
 
 Public alias for the White Line model package.
 
+### Public exports
 
-## `src.white_line.protocol`
+`AbsenceFinding`, `AbsenceKind`, `AbsenceObservation`, `AbsenceRecord`, `AbsenceState`, `IntakeCode`, `IntakeEvent`, `SET_ASIDE_CODES`, `WhiteReport`, `caution_rank`
+
+
+## `white_line.protocol`
 
 Human review protocol derived from a :class:`WhiteReport`.
 
@@ -530,9 +606,13 @@ One human-readable next step for one finding.
 | `requires_follow_up` | `requires_follow_up(state)` | Return whether the state requires a human follow-up step. |
 
 
-## `src.white_line.registry`
+## `white_line.registry`
 
 The versioned White Line absence registry.
+
+### Public exports
+
+`REGISTRY_DATA_RESOURCE`, `REGISTRY_DATA_SCHEMA`, `RegistryData`, `RegistryValidationError`, `WHITE_RECORDS`, `load_registry_data`, `record_ids`, `records_by_kind`, `validate_registry_document`
 
 ### Classes
 
@@ -554,9 +634,13 @@ The validated contents and provenance of the registry data document.
 | `records_by_kind` | `records_by_kind()` | Partition the registry by absence kind; every kind is a key. |
 
 
-## `src.white_line.returns`
+## `white_line.returns`
 
 Return contracts: what must come back for each finding, and when.
+
+### Public exports
+
+`ACCEPT_BOUNDARY_RESTATED`, `ACCEPT_OPEN_IS_HONEST`, `ACCEPT_SCOPE_IS_EXPLICIT`, `ACCEPT_USABLE_DATE`, `RETURN_BOUNDARY_CONFIRMATION`, `RETURN_BOUND_OR_REASON`, `RETURN_CONTRACT_SCHEMA`, `RETURN_DATED_NAMING`, `RETURN_FRESH_NAMING`, `RETURN_OBSERVATION_OR_SCOPE`, `ReturnContract`, `TRIGGER_BOUNDARY_CYCLE`, `TRIGGER_HORIZON`, `TRIGGER_NO_OBSERVATION`, `TRIGGER_OPEN_QUESTION`, `TRIGGER_UNDATED_NAMING`, `return_contracts`, `return_matches_contract`
 
 ### Classes
 
@@ -572,9 +656,13 @@ One finding's obligation of return, bound to the report that set it.
 | `return_matches_contract` | `return_matches_contract(contract, report, originating_report_ref, record_id, records)` |  |
 
 
-## `src.white_line.serialization`
+## `white_line.serialization`
 
 Deterministic absence-registry serialization and review manifest.
+
+### Public exports
+
+`FIGURE_REGISTRY_SCHEMA`, `REGISTRY_ARTIFACT_SCHEMA`, `REGISTRY_MANIFEST_SCHEMA`, `REPORT_SCHEMA`, `canonical_registry`, `canonical_report`, `registry_digest`, `registry_manifest`, `report_digest`
 
 ### Functions
 
@@ -587,12 +675,16 @@ Deterministic absence-registry serialization and review manifest.
 | `registry_manifest` | `registry_manifest(records)` | Summarize the ledger for change review: versions, counts, and digest. |
 
 
-## `src.white_line.version`
+## `white_line.version`
 
 White Line package and ledger version markers.
 
+### Public exports
 
-## `src.white_line.worked_examples`
+`LEDGER_VERSION`, `LEDGER_VERSION_DIGEST`, `__version__`
+
+
+## `white_line.worked_examples`
 
 Shared worked inputs for the ledger's distributional views.
 

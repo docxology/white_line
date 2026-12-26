@@ -1,6 +1,7 @@
 """Registry shape: counts, ordering, kind coverage, and versioning."""
 
 import json
+from dataclasses import replace
 from importlib.metadata import version as installed_version
 from pathlib import Path
 import re
@@ -214,3 +215,24 @@ def test_loader_rejects_invalid_json_missing_files_and_non_objects(
         load_registry_data(tmp_path / "missing.json")
     with pytest.raises(RegistryValidationError, match="JSON object"):
         validate_registry_document([])
+
+
+def test_registry_validation_rejects_surrogate_description_with_field_path() -> None:
+    message = _rejected(
+        lambda document: document["records"][0].__setitem__(
+            "description", "bad \ud800 text"
+        )
+    )
+    assert "registry records[0].description" in message
+    assert "Unicode scalar" in message
+
+
+def test_registry_validation_accepts_valid_unicode_text() -> None:
+    data = load_registry_data()
+    records = list(data.records)
+    records[0] = replace(records[0], description="caf\u00e9 \U0001f680 text")
+    document = _registry_document()
+    document["records"][0]["description"] = "caf\u00e9 \U0001f680 text"
+    document["records_digest"] = registry_digest(tuple(records))
+    validated = validate_registry_document(document)
+    assert validated.records[0].description == "caf\u00e9 \U0001f680 text"

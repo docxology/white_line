@@ -2,10 +2,11 @@
 
 This document is the normative standard for repositories in the `docxology`
 fleet. It is aligned with `docxology/template` (the manuscript-rendering and
-research-codebase meta-repo) and demonstrated by this repository,
+research-codebase meta-repo) and demonstrated by
 `docxology/template_docxology_public`. The conformance checker in
-`src/template_docxology_public/compliance.py` and `compliance_profile.yaml`
-implement the machine-checkable subset.
+`docxology/template_docxology_public` (`scripts/check_compliance.py`,
+backed by `src/template_docxology_public/compliance.py`) and
+`compliance_profile.yaml` implement the machine-checkable subset.
 
 Requirement words: **MUST** = required (checker failure if absent),
 **SHOULD** = recommended (checker warning if absent).
@@ -76,8 +77,9 @@ Additional rules:
 - Rendered output belongs under `output/manuscript/` (ignored, regenerable) and
   MUST include a deterministic `render_manifest.json` with SHA-256 digests of
   sources, bibliography, config, and outputs.
-- `scripts/render_manuscript.py` (or an equivalent documented script) MUST
-  validate, render, and verify (`--check`) the manuscript offline.
+- The repository MUST document an offline manuscript validate/render path:
+  either a local script (for example `scripts/check_manuscript.py`) or an
+  equivalent pinned pipeline, with validation and render-check modes.
 - `config.yaml` metadata is compatible with the rendering pipeline in
   `docxology/template`; repositories migrating from the template MUST keep the
   hydrated sources and figure/evidence registries consistent with what the
@@ -131,8 +133,8 @@ Additional rules:
   and version; DOIs MUST NOT be invented.
 - `AGENTS.md` MUST prohibit secrets in tracked files, force-pushes, moving
   tags, bypassing failing gates, and hand-editing generated artifacts.
-- Repositories MUST NOT retain machine-local absolute paths (machine-local home paths,
-  machine-local home paths) in tracked public outputs.
+- Repositories MUST NOT retain machine-local absolute paths in tracked public
+  outputs.
 
 ## 9. Relationship to `docxology/template`
 
@@ -149,12 +151,14 @@ meta-repo. Compliance with its conventions means, at minimum:
 
 ## 10. Fleet conformance workflow
 
-Run the checker against one repository or a directory of checkouts:
+From a checkout of the canonical checker repository
+`docxology/template_docxology_public`, run it against one repository or a
+directory of checkouts:
 
 ```bash
-python scripts/check_compliance.py --root /path/to/repo
-python scripts/check_compliance.py --root /path/to/repo --json
-python scripts/check_compliance.py --fleet /Volumes/GitVault/Username/docxology/Public
+python scripts/check_compliance.py --root /path/to/docxology/Public/<repo>
+python scripts/check_compliance.py --root /path/to/docxology/Public/<repo> --json
+python scripts/check_compliance.py --fleet /path/to/docxology/Public
 ```
 
 Discovery issues across the fleet use five severity labels in the title prefix:
@@ -173,7 +177,7 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 - [ ] docs/README.md, docs/documentation-index.md, docs/repository-standard.md, docs/verification.md
 - [ ] docs/guides/ (≥2), docs/releases/, docs/manuscript/, docs/api/
 - [ ] docs/manuscript/config.yaml valid; sections and references present; no placeholders
-- [ ] scripts: version check, API docs check, manuscript validate/render/check, compliance check
+- [ ] scripts or documented pipelines: API docs check where generated, manuscript validate/render/check, canonical compliance check
 - [ ] tests/ with real tests; .github/workflows CI runs tests and checks
 - [ ] Version consistent in pyproject, package, CITATION.cff, CHANGELOG.md
-- [ ] `python scripts/check_compliance.py --root .` passes all required checks
+- [ ] the canonical checker (`docxology/template_docxology_public/scripts/check_compliance.py --root .`) passes all required checks

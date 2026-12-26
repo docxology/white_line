@@ -224,3 +224,37 @@ def test_no_absolute_local_path_is_shipped() -> None:
         if _home_parent in content:
             offenders.append(str(path.relative_to(ROOT)))
     assert not offenders, f"absolute local paths in: {offenders}"
+
+
+def test_codemeta_matches_release_metadata_and_both_licenses() -> None:
+    meta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+    assert meta["name"] == SELF
+    assert meta["version"] == __version__
+    assert meta["codeRepository"] == f"https://github.com/docxology/{SELF}"
+    assert (
+        meta["description"]
+        == "An absence ledger for unknowns, restraint, and negative space"
+    )
+    assert meta["datePublished"] == "2026-11-09"
+    assert "dateCreated" not in meta and "dateModified" not in meta
+    assert set(meta["license"]) == {
+        "https://spdx.org/licenses/MIT",
+        "https://spdx.org/licenses/CC-BY-4.0",
+    }
+
+
+def test_pyproject_declares_pep639_dual_license() -> None:
+    import tomllib
+
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert project["project"]["license"] == "MIT AND CC-BY-4.0"
+    assert project["project"]["license-files"] == ["LICENSE"]
+    assert "setuptools>=77" in project["build-system"]["requires"]
+
+
+def test_package_version_has_one_source_of_truth() -> None:
+    from white_line.version import __version__ as version_module_value
+
+    assert version_module_value == __version__
+    source = (ROOT / "src" / "white_line" / "__init__.py").read_text(encoding="utf-8")
+    assert '__version__ = "' not in source

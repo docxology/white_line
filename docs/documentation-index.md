@@ -20,6 +20,7 @@ This index lists every Markdown document tracked under `docs/` in this repositor
 | [claim_boundaries.md](claim_boundaries.md) | Claim boundaries and evidence |
 | [correspondence.md](correspondence.md) | Correspondence: design reviews received |
 | [development.md](development.md) | Development |
+| [documentation-index.md](documentation-index.md) | This index |
 | [guides/getting-started.md](guides/getting-started.md) | Getting started |
 | [guides/manuscript-rendering.md](guides/manuscript-rendering.md) | Manuscript rendering |
 | [guides/testing.md](guides/testing.md) | Testing |
@@ -50,7 +51,7 @@ This index lists every Markdown document tracked under `docs/` in this repositor
 | [releases/v0.8.0-validation.md](releases/v0.8.0-validation.md) | Compatible publication validation — 2026-10-21 |
 | [releases/v0.8.0.md](releases/v0.8.0.md) | Release packet — White Line 0.8.0 (2026-10-21) |
 | [releases/v0.9.0.md](releases/v0.9.0.md) | Release candidate — White Line 0.9.0 (2026-11-06) |
-| [releases/v0.9.2.md](releases/v0.9.2.md) | v0.9.2 — 2026-12-26 |
+| [releases/v0.9.2.md](releases/v0.9.2.md) | Repository-standard compliance snapshot for v0.9.2 — 2026-12-26 |
 | [repository-standard.md](repository-standard.md) | docxology public-repository standard (v0.1.0) |
 | [reproducibility.md](reproducibility.md) | Reproducibility and release ordering |
 | [review_protocol.md](review_protocol.md) | Review protocol |

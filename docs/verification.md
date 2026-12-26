@@ -29,12 +29,13 @@ uv run pytest tests/ --cov=src --cov-branch --cov-report=term-missing
 These repository-local scripts check the metadata and documentation surfaces required by [repository-standard.md](repository-standard.md):
 
 ```bash
-python scripts/check_versioning.py --root .
-python scripts/check_manuscript.py --root . --render
-python scripts/check_manuscript.py --root . --check-render
+uv run --no-sync python scripts/check_versioning.py --root .
+uv run --no-sync python scripts/check_manuscript.py --root . --validate-only
+uv run --no-sync python scripts/check_manuscript.py --root . --render
+uv run --no-sync python scripts/check_manuscript.py --root . --check-render
 ```
 
-- API reference freshness: `python scripts/build_api_docs.py --root . --check`
+- API reference freshness: `uv run --no-sync python scripts/build_api_docs.py --root . --check`
 
 ## What each check proves
 

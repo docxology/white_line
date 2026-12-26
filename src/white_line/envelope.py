@@ -170,8 +170,7 @@ def validate_envelope_contract(envelope: ReportEnvelope) -> None:
     if (
         not isinstance(envelope.scope_and_nonclaims, tuple)
         or not all(
-            isinstance(item, str) and item.strip()
-            for item in envelope.scope_and_nonclaims
+            _scalar_text(item) and item.strip() for item in envelope.scope_and_nonclaims
         )
         or not set(SCOPE_AND_NONCLAIMS).issubset(envelope.scope_and_nonclaims)
     ):

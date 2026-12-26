@@ -189,3 +189,19 @@ def test_matching_does_not_consume_obligations_or_change_protected_states():
         )
     assert wl.return_contracts(prior) == before
     assert prior.finding_for("withheld-material").state is wl.AbsenceState.WITHHELD
+
+
+@pytest.mark.parametrize("unsupported", ["\ud800", "\udfff", "\ud83d\ude80"])
+def test_envelope_validator_refuses_surrogate_scope_and_nonclaims(unsupported):
+    envelope = wl.report_envelope(report())
+    changed = replace(
+        envelope,
+        scope_and_nonclaims=envelope.scope_and_nonclaims + (unsupported,),
+    )
+    with pytest.raises(ValueError):
+        wl.validate_envelope_contract(changed)
+    valid = replace(
+        envelope,
+        scope_and_nonclaims=envelope.scope_and_nonclaims + ("caf\u00e9 \U0001f680",),
+    )
+    wl.validate_envelope_contract(valid)
