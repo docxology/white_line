@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased]
+
 ## 0.9.2 — 2026-11-09
 
 - Size intake cards from their actual text baselines and mask horizon-label

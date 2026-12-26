@@ -141,3 +141,10 @@ Agent-facing guidance lives in [AGENTS.md](AGENTS.md) (working contract and
 invariants) and the local skill at
 [.agents/skills/white-line/SKILL.md](.agents/skills/white-line/SKILL.md)
 (operational walkthrough with a worked example and gotchas).
+
+## License and citation
+
+White Line code is licensed under MIT and its documentation/prose under CC BY
+4.0; see [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff). Verification
+commands live in [docs/verification.md](docs/verification.md), and release
+history is in [CHANGELOG.md](CHANGELOG.md).

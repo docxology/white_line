@@ -99,3 +99,11 @@ Installation is separate from membership. Nothing here imports or depends on a
 sibling instrument. Copper's dimensioned resource accounting does not quantify
 White's gaps or prove fair allocation. Missing recovery evidence can be a White
 absence; Iron's recorded scenario-target comparisons do not promise recovery.
+
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete index of documents under `docs/`.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard followed here.
+- [Verification](verification.md) — exact reproducible verification commands and what they prove.
+- Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md).
+- [Manuscript](manuscript/README.md) · [API reference](api/README.md) · [Release notes v0.9.2](releases/v0.9.2.md)
