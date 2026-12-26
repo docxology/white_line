@@ -3,24 +3,40 @@ from dataclasses import replace
 import pytest
 
 from white_line import (
-    WHITE_RECORDS, AbsenceKind, AbsenceObservation, AbsenceState,
-    assess_absence, expiry_horizon, report_facets, return_contracts,
+    WHITE_RECORDS,
+    AbsenceKind,
+    AbsenceObservation,
+    AbsenceState,
+    assess_absence,
+    expiry_horizon,
+    report_facets,
+    return_contracts,
 )
 
 CONSUMERS = (report_facets, return_contracts, expiry_horizon)
 
 
 def named_report():
-    return assess_absence((AbsenceObservation(
-        "unobserved-dependency", AbsenceState.NAMED, "scope", "2026-07-01"
-    ),), as_of="2026-07-18")
+    return assess_absence(
+        (
+            AbsenceObservation(
+                "unobserved-dependency", AbsenceState.NAMED, "scope", "2026-07-01"
+            ),
+        ),
+        as_of="2026-07-18",
+    )
 
 
 @pytest.mark.parametrize("consumer", CONSUMERS)
-@pytest.mark.parametrize("change", [
-    {"review_horizon_days": 1}, {"kind": AbsenceKind.ETHICAL},
-    {"description": "different description"}, {"prompt": "different prompt"},
-])
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"review_horizon_days": 1},
+        {"kind": AbsenceKind.ETHICAL},
+        {"description": "different description"},
+        {"prompt": "different prompt"},
+    ],
+)
 def test_consumers_reject_replacement_registry(consumer, change):
     records = (replace(WHITE_RECORDS[0], **change),) + WHITE_RECORDS[1:]
     with pytest.raises(ValueError, match="registry digest"):

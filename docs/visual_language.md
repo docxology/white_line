@@ -43,7 +43,10 @@ line entry point. The operational diagrams derive from the live
 registry, state alphabet, and review protocol; the scholarship matrix also
 declares its manuscript synthesis as a source. They are rasterized to PNG for
 the manuscript and accompanied by their SVG source and figure-registry
-metadata. When developing a visual,
+metadata. Entries carry `demonstrative` and `demonstration_note`; the
+refresh-queue plate is marked as a demonstration fixture over constructed
+input, not accumulated review history, and its labels state that explicitly.
+When developing a visual,
 generate it into a disposable preview root under `~/Downloads/`, inspect the
 PNG at full size, and only then promote the exact generated artifacts to
 `output/figures/`. The cover art is charcoal-like by construction—layered

@@ -54,16 +54,19 @@ the instrument's scope entirely.
 
 The refresh queue is the sharpest case, because it looks forward. It orders by
 days remaining under a declared horizon, which is a statement about cadence and
-not about importance, risk, or how fast the underlying situation moves. It is
-also not a picture of everything due: a naming the evaluator could not date
-cannot expire and never enters the queue, and a naming already past its horizon
-has left by decaying. Both omissions are drawn as labeled bands rather than
-dropped, because in a work about absence a silently missing row is the worst
-failure available, and the undated naming is exactly the one a reader assumes is
-current. The two positive-control batteries carry the mirror-image limit: each
-is constructed so that every code, and every check, fires. They establish
-reachability and detection, and say nothing about how often a real review would
-reach one.
+not about importance, risk, or how fast the underlying situation moves. The
+refresh-queue plate is explicitly a demonstration fixture over constructed
+observations (`expiry_observations` / `expiry_report`), not accumulated review
+history or evidence of real review activity; the helper reads only the report
+supplied to it. It is also not a picture of everything due: a naming the
+evaluator could not date cannot expire and never enters the queue, and a naming
+already past its horizon has left by decaying. Both omissions are drawn as
+labeled bands rather than dropped, because in a work about absence a silently
+missing row is the worst failure available, and the undated naming is exactly
+the one a reader assumes is current. The two positive-control batteries carry
+the mirror-image limit: each is constructed so that every code, and every
+check, fires. They establish reachability and detection, and say nothing about
+how often a real review would reach one.
 
 Reproducibility has the same shape. A matching registry digest and a fresh
 rendered bundle show that the local artifacts agree with one another; they do

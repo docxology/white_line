@@ -172,9 +172,7 @@ def test_the_battery_refuses_a_defect_its_check_does_not_catch() -> None:
 
     with pytest.raises(ValueError, match="passed on the registry planted"):
         invariant_defect_battery(
-            registries=(
-                ("ids_are_distinct", "no defect at all", WHITE_RECORDS),
-            )
+            registries=(("ids_are_distinct", "no defect at all", WHITE_RECORDS),)
         )
 
 

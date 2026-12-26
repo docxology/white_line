@@ -124,7 +124,9 @@ def state_machine() -> str:
         f"{code.value} {gloss}" for code, gloss in _MATCH_STAGE_GLOSS.items()
     )
     parts.append(
-        _text(140, match_top + 110, f"typed match events: {match_gloss}", 18, OCHRE, "700")
+        _text(
+            140, match_top + 110, f"typed match events: {match_gloss}", 18, OCHRE, "700"
+        )
     )
     # Stage 3: dating — a non-ISO object remains accepted but cannot age.
     parts.append(_rect(110, date_top, 1380, 120, PANEL, LINE, 2))
@@ -142,7 +144,9 @@ def state_machine() -> str:
         f"{code.value} {gloss}" for code, gloss in _DATED_INPUT_GLOSS.items()
     )
     parts.append(
-        _text(140, date_top + 84, f"typed dating event: {dating_gloss}", 19, OCHRE, "700")
+        _text(
+            140, date_top + 84, f"typed dating event: {dating_gloss}", 19, OCHRE, "700"
+        )
     )
     # Stage 4: scoring → one panel per ledger state.
     parts.append(
@@ -200,7 +204,14 @@ def state_machine() -> str:
     parts.extend(
         [
             _rect(110, rule_top, 1380, 180, PANEL, LINE, 2),
-            _text(140, rule_top + 46, "THE RULE UNDER THE DEFINED ORDER", 19, VIOLET, "700"),
+            _text(
+                140,
+                rule_top + 46,
+                "THE RULE UNDER THE DEFINED ORDER",
+                19,
+                VIOLET,
+                "700",
+            ),
             _text(
                 140,
                 rule_top + 86,
@@ -250,7 +261,9 @@ def caution_ladder() -> str:
             22,
             MUTED,
         ),
-        _text(110, 216, "Staleness only raises caution; it never lowers it.", 22, MUTED),
+        _text(
+            110, 216, "Staleness only raises caution; it never lowers it.", 22, MUTED
+        ),
     ]
     for index, state in enumerate(ordered):
         y = top + index * row_h

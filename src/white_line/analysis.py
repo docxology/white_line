@@ -199,7 +199,10 @@ def expiry_horizon(
     assessor refused to age.
 
     This is a refresh schedule for supplied observations, not a completeness
-    score, safety score, or evidence about the world.
+    score, safety score, or evidence about the world. It operates on one
+    supplied report and does not read, accumulate, or infer review history; the
+    refresh-queue plate is explicitly labeled as a demonstration fixture over
+    constructed input.
     """
 
     review_date = coerce_date(report.review_date, "report.review_date")

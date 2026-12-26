@@ -4,11 +4,16 @@
 
 [`WHITE_RECORDS`, `record_ids()`, and `records_by_kind()`](../../src/white_line/registry.py)
 provide the shipped registry tuple, IDs in registry order, and every kind's
-group of records. [`__version__`, `LEDGER_VERSION`, and
+group of records. They load from validated package data at
+`src/white_line/data/registry.json`; `load_registry_data(path=None)`,
+`validate_registry_document(document)`, `RegistryData`, and
+`RegistryValidationError` expose the schema/digest validation explicitly.
+[`__version__`, `LEDGER_VERSION`, and
 `LEDGER_VERSION_DIGEST`](../../src/white_line/version.py) identify the package
 edition and the pinned ledger revision and content. The manuscript
 configuration is the authority for the package edition. See the
-[development guide](../development.md) for change and release checks.
+[registry contract](../registry-contract.md) and
+[development guide](../development.md) for edit, validation, and release checks.
 
 [`LedgerCheck`](../../src/white_line/invariants.py) records the name, result,
 and detail of a structural check. `all_ledger_checks(records=WHITE_RECORDS)`
@@ -34,9 +39,10 @@ its expected checks.
 [`WORKED_AS_OF`, `worked_intake_observations()`, and
 `worked_report()`](../../src/white_line/worked_examples.py) describe the
 deterministic intake and reconciliation example. `EXPIRY_AS_OF`,
-`expiry_observations()`, and `expiry_report()` are the dated refresh-queue
-fixture. These functions return supplied fixture observations or computed
-reports.
+`expiry_observations()`, and `expiry_report()` are the constructed,
+demonstration-only refresh-queue fixture: they are not accumulated review
+history, and their helper and figure metadata say so. These functions return
+supplied fixture observations or computed reports.
 
 `scoring_branch_observations()` lists one input per branch.
 `scoring_branch_battery(branches=None)` returns `ScoringProbe` records with
@@ -53,7 +59,9 @@ the input, intended code, and event emitted by assessment. The helper
 `build_figures(project_root=None)`](../../src/white_line/figures/)
 define the ordered plates and generate their SVG/PNG output and registry
 under `output/figures/`. The builder returns image and registry artifact paths and uses
-`rsvg-convert` from the system. The figure subpackages own
+`rsvg-convert` from the system. Figure registry entries carry `demonstrative`
+and `demonstration_note`; the refresh-queue plate is explicitly a demonstration
+fixture over constructed input, not accumulated review history. The figure subpackages own
 [canvas](../../src/white_line/figures/canvas.py), [metrics](../../src/white_line/figures/metrics.py),
 [palette](../../src/white_line/figures/palette.py), [plate specifications](../../src/white_line/figures/plates/),
 and [legibility](../../src/white_line/figures/legibility.py). These are the
@@ -94,5 +102,6 @@ The [development guide](../development.md) owns the exact invocation order.
 | `build_figures.py` | Accepts `--project-root`. Regenerates figure artifacts for that project and prints the output path and counts. |
 | `check_figure_layout.py` | Takes no options. Inspects printed label sizes and overflow. It exits unsuccessfully on a detected failure. |
 | `audit_project.py` | Accepts `--project-root`, `--report`, `--write-manifest`, and `--require-render`. Prints the audit JSON. `--report` also writes it under `output/reports/`. `--write-manifest` writes the source fingerprint only when `manifest_blocking_errors` allows the write, then reruns the audit. Before render, its exit status can defer render-dependent errors while the JSON remains failed. `--require-render` enforces the release check. |
+| `check_docs_links.py` | Accepts `--project-root`. Audits relative Markdown links; missing generated figures declared in `data/generated_figures.json` are reported with the `scripts/build_figures.py` remediation, while unexplained dead links and repository-escaping links exit unsuccessfully. |
 
 [API index](README.md)

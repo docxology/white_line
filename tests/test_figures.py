@@ -139,7 +139,54 @@ def test_figure_builder_is_deterministic(tmp_path: Path) -> None:
     for plate, entry in zip(FIGURE_PLATES, registry["figures"], strict=True):
         assert entry["alt_text"] == plate.alt
         assert entry["alt_text"].strip()
+        assert entry["demonstrative"] is plate.demonstrative
+        assert entry["demonstration_note"] == plate.demonstration_note
         assert "alt" not in entry
+    queue_entry = next(
+        item
+        for item in registry["figures"]
+        if item["label"] == "fig:white-expiry-queue"
+    )
+    assert queue_entry["demonstrative"] is True
+    assert "not accumulated review history" in queue_entry["demonstration_note"]
+
+
+def test_refresh_queue_is_labeled_as_a_demonstration_fixture() -> None:
+    """The queue metadata, plate text, and docs disclaim review history."""
+
+    from white_line.figures.plates.inspection import expiry_queue
+    from white_line.worked_examples import EXPIRY_DEMONSTRATION_NOTE
+
+    plate = next(item for item in FIGURE_PLATES if item.name == "white_expiry_queue")
+    assert plate.demonstrative is True
+    assert plate.demonstration_note == EXPIRY_DEMONSTRATION_NOTE
+    assert "not accumulated review history" in plate.caption
+    assert "not accumulated review history" in plate.alt
+    assert "demonstration fixture" in plate.source
+
+    svg = expiry_queue()
+    assert "DEMONSTRATION REFRESH QUEUE" in svg
+    assert "Constructed fixture — not accumulated review history" in svg
+    assert "DEMONSTRATION FIXTURE" in svg
+    assert "NOT ACCUMULATED REVIEW HISTORY" in svg
+    assert "UNDATED NAMING IN THIS FIXTURE" in svg
+    assert "ALREADY DECAYED IN THIS FIXTURE" in svg
+
+    project_root = Path(__file__).resolve().parents[1]
+    for relative in (
+        "docs/manuscript/04b_distributional_views.md",
+        "docs/manuscript/05_limits.md",
+        "docs/review_protocol.md",
+        "docs/api/analysis.md",
+        "docs/api/tooling.md",
+        "README.md",
+    ):
+        text = " ".join(
+            (project_root / relative).read_text(encoding="utf-8").lower().split()
+        )
+        assert "not accumulated review history" in text, relative
+    todo = (project_root / "docs" / "TODO.md").read_text(encoding="utf-8")
+    assert "The queue is therefore a demonstration of the helper" not in todo
 
 
 def test_cover_art_version_text_is_bound_to_the_version_authority(

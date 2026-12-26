@@ -233,9 +233,7 @@ def test_events_tally_counts_real_intake_events_per_code() -> None:
     # codes the intake stage calls a set-aside, so the two reconciliation events
     # above are excluded from it.
     assert sum(tally.values()) == report.intake_event_count
-    assert report.set_aside_count == sum(
-        tally[code] for code in SET_ASIDE_CODES
-    )
+    assert report.set_aside_count == sum(tally[code] for code in SET_ASIDE_CODES)
     assert report.set_aside_count == 3
     assert report.intake_event_count == 5
 
@@ -383,9 +381,14 @@ def test_expiry_horizon_omits_a_naming_the_assessor_could_not_date() -> None:
     """
 
     for stored in ("not-a-date", "2027-01-01"):
-        report = assess_absence((AbsenceObservation(
-            "unobserved-dependency", AbsenceState.NAMED, "scope", stored
-        ),), as_of="2026-07-18")
+        report = assess_absence(
+            (
+                AbsenceObservation(
+                    "unobserved-dependency", AbsenceState.NAMED, "scope", stored
+                ),
+            ),
+            as_of="2026-07-18",
+        )
         assert expiry_horizon(report) == ()
 
 

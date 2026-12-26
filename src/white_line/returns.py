@@ -199,7 +199,9 @@ def return_matches_contract(
     records: Iterable[AbsenceRecord] = WHITE_RECORDS,
 ) -> bool:
     return (
-        originating_report_ref == contract.originating_report_ref == report_digest(report)
+        originating_report_ref
+        == contract.originating_report_ref
+        == report_digest(report)
         and record_id == contract.record_id
         and contract in return_contracts(report, records)
     )

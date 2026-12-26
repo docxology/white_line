@@ -26,6 +26,7 @@ from fnmatch import fnmatch
 from pathlib import Path
 
 import pytest
+from white_line.links import docs_link_report
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -94,19 +95,15 @@ def escaping_links(root: Path) -> list[str]:
 
 
 def unresolvable_links(root: Path) -> list[str]:
-    """Relative markdown links inside *root* that point at nothing."""
+    """Relative markdown links inside *root* that point at nothing.
 
-    dangling: list[str] = []
-    for path in source_files(root, ".md"):
-        for target in relative_link_targets(path):
-            resolved = (path.parent / target).resolve()
-            try:
-                resolved.relative_to(root)
-            except ValueError:
-                continue
-            if not resolved.exists():
-                dangling.append(f"{path.relative_to(root)} -> {target}")
-    return dangling
+    Generated ``output/figures/*.png`` targets declared in
+    ``data/generated_figures.json`` are a build prerequisite rather than
+    unexplained dead links; the shared link audit reports their missing state
+    separately with the ``scripts/build_figures.py`` remedy.
+    """
+
+    return list(docs_link_report(root)["unresolvable_links"])
 
 
 def test_the_scan_set_is_not_empty() -> None:

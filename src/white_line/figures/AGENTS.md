@@ -13,8 +13,12 @@ registry and report contract.
   `figure_registry.json` beneath `output/figures/`; it calls the configured
   `rsvg-convert` executable. The build order and metadata are deterministic.
 - `plates/` defines `FigurePlate(name: str, render: Callable[[], str], label:
-  str, caption: str, alt: str, source: str)` and the ordered `FIGURE_PLATES`
-  registry. Its renderers are documented in [plates/AGENTS.md](plates/AGENTS.md).
+  str, caption: str, alt: str, source: str, demonstrative: bool = False,
+  demonstration_note: str = "")` and the ordered `FIGURE_PLATES` registry.
+  `figure_registry.json` serializes `demonstrative` and `demonstration_note` for
+  every entry; the refresh-queue plate is `demonstrative=True` over a
+  constructed fixture, not accumulated review history. Its renderers are
+  documented in [plates/AGENTS.md](plates/AGENTS.md).
 - `canvas.py` provides `escape_text`, `open_canvas(width, height)`,
   `rect(...)`, `text(x, y, value, size, fill, weight)`, `wrap_lines(value,
   size, max_width, bold)`, and `marker(shape, cx, cy, radius, fill)`. It also

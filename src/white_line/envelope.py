@@ -110,7 +110,9 @@ def report_envelope(
         WHITE_LINE_ID,
         subject_id,
         report.review_date,
-        LEDGER_VERSION if report.registry_digest == LEDGER_VERSION_DIGEST else "custom/unknown",
+        LEDGER_VERSION
+        if report.registry_digest == LEDGER_VERSION_DIGEST
+        else "custom/unknown",
         report.registry_digest,
         tuple((finding.record_id, finding.state.value) for finding in report.findings),
         report_digest(report),
@@ -133,9 +135,13 @@ def validate_envelope_contract(envelope: ReportEnvelope) -> None:
     coerce_date(envelope.review_date, "review_date")
     for value in (envelope.report_ref, envelope.registry_digest):
         if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
-            raise ValueError("report and registry references must be SHA-256 hex digests")
+            raise ValueError(
+                "report and registry references must be SHA-256 hex digests"
+            )
     expected_version = (
-        LEDGER_VERSION if envelope.registry_digest == LEDGER_VERSION_DIGEST else "custom/unknown"
+        LEDGER_VERSION
+        if envelope.registry_digest == LEDGER_VERSION_DIGEST
+        else "custom/unknown"
     )
     if envelope.registry_version != expected_version:
         raise ValueError("registry version/digest policy mismatch")
@@ -146,11 +152,13 @@ def validate_envelope_contract(envelope: ReportEnvelope) -> None:
         if not isinstance(pair, tuple) or len(pair) != 2:
             raise ValueError("native_status requires id/state pairs")
         record_id, state = pair
-        if (not isinstance(record_id, str)
-                or re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", record_id) is None
-                or record_id in seen
-                or not isinstance(state, str)
-                or state not in {item.value for item in AbsenceState}):
+        if (
+            not isinstance(record_id, str)
+            or re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", record_id) is None
+            or record_id in seen
+            or not isinstance(state, str)
+            or state not in {item.value for item in AbsenceState}
+        ):
             raise ValueError("invalid or duplicate native status")
         seen.add(record_id)
     if not isinstance(envelope.source_snapshot_refs, tuple) or not all(
@@ -159,9 +167,14 @@ def validate_envelope_contract(envelope: ReportEnvelope) -> None:
         raise ValueError(
             "source_snapshot_refs must be a tuple of nonblank Unicode scalar strings"
         )
-    if (not isinstance(envelope.scope_and_nonclaims, tuple)
-            or not all(isinstance(item, str) and item.strip() for item in envelope.scope_and_nonclaims)
-            or not set(SCOPE_AND_NONCLAIMS).issubset(envelope.scope_and_nonclaims)):
+    if (
+        not isinstance(envelope.scope_and_nonclaims, tuple)
+        or not all(
+            isinstance(item, str) and item.strip()
+            for item in envelope.scope_and_nonclaims
+        )
+        or not set(SCOPE_AND_NONCLAIMS).issubset(envelope.scope_and_nonclaims)
+    ):
         raise ValueError("required scope and nonclaims must remain attached")
 
 

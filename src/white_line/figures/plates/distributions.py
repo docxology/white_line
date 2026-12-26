@@ -167,7 +167,9 @@ def decay_timeline() -> str:
                 19,
                 MUTED,
             ),
-            _text(110, 1114, "The curve describes the contract, not the world.", 19, MUTED),
+            _text(
+                110, 1114, "The curve describes the contract, not the world.", 19, MUTED
+            ),
             "</svg>",
         ]
     )
@@ -346,7 +348,12 @@ def distribution_panels() -> str:
         ),
         _rect(110, intake_top, 1380, intake_h, PANEL, LINE, 2),
         _text(
-            142, intake_top + 46, "INTAKE EVENTS BY CODE — events_tally", 21, VIOLET, "700"
+            142,
+            intake_top + 46,
+            "INTAKE EVENTS BY CODE — events_tally",
+            21,
+            VIOLET,
+            "700",
         ),
         _text(
             142, intake_top + 78, "every code is reported, including zeros", 18, MUTED

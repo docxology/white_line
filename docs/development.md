@@ -19,11 +19,22 @@ uv run --locked python scripts/audit_project.py --report
 ```
 
 Every command above runs from a clone of this repository alone. `output/` is
-git-ignored, so the figure build comes before the checks that read it;
+git-ignored, so the figure build comes before the checks that read it; the
+manuscript's `../../output/figures/*.png` links resolve only after
+`uv run --locked python scripts/build_figures.py` runs on a clean checkout.
 `tests/conftest.py` also rebuilds `output/figures/` when it is absent, using this
 project's own deterministic builder, so the suite is order-independent rather
 than order-fragile. The rebuild is never masked: a builder failure surfaces as
-an error.
+an error. `uv run --locked python scripts/check_docs_links.py` checks relative
+Markdown links and treats missing targets declared in
+`data/generated_figures.json` as a prerequisite naming the figure-build command,
+not as unexplained dead links.
+
+The editable absence registry is the versioned package data file
+`src/white_line/data/registry.json`; `white_line.registry` validates it at
+import and preserves `WHITE_RECORDS`, `record_ids()`, and `records_by_kind()`.
+The schema, canonical digest binding, provenance, and edit workflow are in
+[registry-contract.md](registry-contract.md).
 
 The lint rules and the `py311` target are pinned in `pyproject.toml`; mypy
 likewise targets Python 3.11. These targets enforce the declared
@@ -51,7 +62,11 @@ The current figure metadata schema is `white-line.figure-registry/2.0`.
 Each figure, including the cover, serializes its authored description as
 `alt_text`; `caption` remains separate. Consumers must read `alt_text` rather
 than a legacy `alt` key or a caption fallback. The native audit requires a
-nonblank `alt_text`. Historical release artifacts retain their original schema.
+nonblank `alt_text`. Every entry also carries `demonstrative` (boolean) and
+`demonstration_note` (string); the refresh-queue plate is a demonstration
+fixture over constructed input, not accumulated review history, and its entry
+and in-figure labels state that explicitly. Historical release artifacts retain
+their original schema.
 
 `tests/test_figure_legibility.py` is the printed-size gate. It reads each
 plate's canvas size out of its rendered SVG, the `width=` attribute out of the

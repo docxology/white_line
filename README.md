@@ -23,7 +23,10 @@ shape; `invariant_defect_battery` runs that battery over a registry carrying
 exactly the defect each check guards against, and refuses to return unless the
 targeted check rejected it, so detection is a shipped call rather than a claim.
 `registry_manifest` provides an order-independent digest for change
-review. The bounded `review_directives` protocol names follow-up without
+review. The editable registry source is the validated package data file
+`src/white_line/data/registry.json`, documented with its schema, digest, and
+provenance binding in [docs/registry-contract.md](docs/registry-contract.md).
+The bounded `review_directives` protocol names follow-up without
 producing an approval or safety verdict. See
 [docs/architecture.md](docs/architecture.md),
 [docs/review_protocol.md](docs/review_protocol.md), and the release
@@ -57,6 +60,8 @@ completeness, diligence, or negligence score. `expiry_horizon` in particular
 returns a refresh schedule for supplied observations and deliberately omits two
 classes of naming — one that cannot be dated, and one that has already decayed
 — which the refresh-queue figure draws as labeled bands rather than dropping.
+That figure is a demonstration fixture over constructed input, not accumulated
+review history, and its registry metadata and labels state that explicitly.
 
 White Line is standalone and lives in its own repository. The original four
 colors were [Red](https://github.com/docxology/red_line) (refusal and personal
@@ -111,13 +116,17 @@ selects Python 3.15 for these commands. The test suite builds figures if
 uv sync --locked
 uv run --locked python scripts/check_registry.py
 uv run --locked python scripts/build_figures.py
+uv run --locked python scripts/check_docs_links.py
 uv run --locked pytest tests/ --cov=src --cov-branch --cov-report=term-missing
 uv run --locked python scripts/audit_project.py --report
 ```
 
 `scripts/build_figures.py` needs `rsvg-convert` from librsvg on `PATH`; that is
 a system rasterizer, not a Python dependency, and the build says so plainly if
-it is missing.
+it is missing. On a clean checkout, the manuscript's generated figure links
+resolve only after that build; `data/generated_figures.json` declares the
+generated targets, and `scripts/check_docs_links.py` reports missing ones with
+the `scripts/build_figures.py` remedy rather than as unexplained dead links.
 
 Find the [documentation index](docs/README.md) for the ledger contract and
 publication workflow. Build and validate the manuscript from

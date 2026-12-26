@@ -9,7 +9,8 @@ contracts.
 - `test_api.py` — imports, version markers, public surface
 - `test_white_line.py` — core package smoke and default call forms
 - `test_assessor.py` — assess_absence staging, intake, conflict resolution
-- `test_registry.py` — WHITE_RECORDS, registry digest, and lookups
+- `test_registry.py` — WHITE_RECORDS, registry data validation, digest, and lookups
+- `test_docs_links.py` — generated-figure-aware Markdown link audit and clean/built checkout behavior
 - `test_invariants.py` — structural checks and planted-bad cases
 - `test_protocol.py` — review_directives and follow-up actions
 - `test_analysis.py` — decay timeline, conflict lattice, coverage matrix

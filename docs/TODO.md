@@ -28,11 +28,20 @@ verbatim below; current prose uses American English (for example, “labeled”)
   on 3.10 while local runs stayed green) is exactly the kind a one-off
   measurement ages out of. A standing interpreter matrix would close the
   gap properly; the one-command recipe above makes re-measuring cheap.
-## Open — inside the current instrument boundary
+## Resolved — inside the current instrument boundary
 
 - `expiry_horizon`, `omitted_namings`, and the refresh-queue plate read one
-  pinned observation set. The queue is therefore a demonstration of the helper
-  over a constructed input, not a view of any accumulated review history.
+  constructed demonstration fixture. Resolved by explicit, machine-readable
+  demonstration labeling in the figure registry (`demonstrative: true` and a
+  `demonstration_note`), in-figure titles and reading rules, manuscript and
+  figure docs, and tests; no accumulated review history is claimed. The
+  helper docstrings state that they read only the supplied report/input set.
+- The registry has an editable validated data contract in
+  [registry-contract.md](registry-contract.md): the eleven records live in
+  versioned package data `src/white_line/data/registry.json` with schema,
+  duplicate-ID, field, kind, horizon, provenance, and canonical digest
+  validation. `WHITE_RECORDS`, `record_ids()`, and `records_by_kind()` retain
+  their exact values, order, and API.
 
 ## Open — from the 2026-07-29 window, deferred with a stated reason
 
@@ -51,9 +60,6 @@ verbatim below; current prose uses American English (for example, “labeled”)
   Adding an independently authored observation ledger needs its own testable
   provenance contract; the evaluator must keep refusing to infer *why*
   something is absent.
-- The registry is source-configured in Python. Moving it to an editable data
-  file requires a separate validation and provenance contract (same ladder as the
-  sibling instruments).
 - Public release: `v0.9.2` shipped a tagged GitHub release and a verified Zenodo
   source ZIP (DOI `10.5281/zenodo.24124429`; see `docs/publication.md` and
   `docs/releases/README.md`). The earlier `v0.8.0` release packet remains
@@ -72,6 +78,27 @@ verbatim below; current prose uses American English (for example, “labeled”)
   copy their prose, registries, or code.
 
 ## Log
+
+- 2026-12-25 — line-set issues #18, #19, and #20. (1) Clean-checkout figure
+  links: `data/generated_figures.json` declares the 17 generated manuscript
+  targets, `white_line.links.docs_link_report` and `scripts/check_docs_links.py`
+  report missing declared generated figures with the exact
+  `uv run --locked python scripts/build_figures.py` remedy rather than as dead
+  links, and the manuscript/development/reproducibility docs state the build
+  prerequisite. (2) Registry data contract: the eleven records migrated
+  verbatim from the Python tuple to versioned package data
+  `src/white_line/data/registry.json` with schema, provenance, field/kind/
+  horizon/duplicate/text validation, and canonical digest binding in
+  `records_digest`; `WHITE_RECORDS`, `record_ids()`, and `records_by_kind()`
+  retain their exact values and order, documented in
+  [registry-contract.md](registry-contract.md). (3) Demonstrative labeling:
+  the refresh-queue plate, `expiry_horizon` example fixture, `omitted_namings`
+  helper, and figure registry entry explicitly state demonstration/fixture and
+  not accumulated review history, with tests asserting the registry metadata,
+  generated plate text, and docs. Generated `output/figures/` artifacts remain
+  git-ignored and were rebuilt locally; focused registry, figure, link, and
+  script tests passed, with the full suite and external render left for the
+  main verification pass.
 
 - 2026-08-01 — comprehensive assessment pass (intelligence + visualizations),
   no code change required. Both phases were run against the live tree: the

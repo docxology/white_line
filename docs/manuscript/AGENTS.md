@@ -8,8 +8,12 @@ figure pixels, registry content, or package behavior.
 metadata. Numbered `.md` files are labeled sections, `preamble.md` supplies
 front matter, and `references.bib` supplies citation keys. Figures are embedded
 as `../../output/figures/<name>.png`; every registered figure must be embedded and
-every embed must be registered. Do not hand-edit rendered output or change the
-registry/package version in a manuscript-only edit.
+every embed must be registered. On a clean checkout, run
+`uv run --locked python scripts/build_figures.py` before previewing, rendering,
+or running a link audit; `data/generated_figures.json` declares the generated
+targets and `scripts/check_docs_links.py` reports missing ones with that build
+remedy. Do not hand-edit rendered output or change the registry/package version
+in a manuscript-only edit.
 
 The prose may describe states only as records under a supplied review contract,
 never people, motives, safety, legality, permission, or hidden causes. After a

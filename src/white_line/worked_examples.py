@@ -31,6 +31,12 @@ WORKED_AS_OF = "2026-07-18"
 #: ``WORKED_AS_OF`` so the two examples can be re-dated independently.
 EXPIRY_AS_OF = "2026-07-18"
 
+#: Explicit provenance label for the refresh-queue demonstration fixture.
+EXPIRY_DEMONSTRATION_NOTE = (
+    "Demonstration fixture over constructed expiry_observations(); "
+    "not accumulated review history."
+)
+
 
 def worked_intake_observations() -> tuple[object, ...]:
     """Return the seven inputs used to show intake and reconciliation."""
@@ -70,13 +76,14 @@ def worked_report() -> WhiteReport:
 
 
 def expiry_observations() -> tuple[AbsenceObservation, ...]:
-    """Return dated namings that exercise every branch of ``expiry_horizon``.
+    """Return the constructed refresh-queue demonstration fixture.
 
-    The set is built so the refresh queue has something to show *and* both of
-    its documented omissions are non-empty: four namings are current and
-    therefore queued, one carries no date at all, and one is old enough that
-    the assessor already decayed it to ``UNRESOLVED``. A queue drawn from an
-    input set with no omissions would silently look complete.
+    The set is built so the illustration has something to show *and* both of
+    ``expiry_horizon``'s documented omissions are non-empty: four namings are
+    current and therefore queued, one carries no date at all, and one is old
+    enough that the assessor already decayed it to ``UNRESOLVED``. A queue
+    drawn from an input set with no omissions would silently look complete.
+    These are demonstration inputs, not accumulated review history.
     """
 
     return (
@@ -119,7 +126,11 @@ def expiry_observations() -> tuple[AbsenceObservation, ...]:
 
 
 def expiry_report() -> WhiteReport:
-    """Assess the refresh-queue inputs at their stated review date."""
+    """Assess the constructed refresh-queue demonstration fixture.
+
+    This report is a fixture for the ``expiry_horizon`` illustration, not a
+    view of accumulated review history.
+    """
 
     return assess_absence(expiry_observations(), as_of=EXPIRY_AS_OF)
 
@@ -256,9 +267,7 @@ def _render_observation(observation: object) -> str:
     if not isinstance(observation, AbsenceObservation):
         return repr(observation)
     state = observation.state
-    state_text = (
-        state.value if isinstance(state, AbsenceState) else repr(state)
-    )
+    state_text = state.value if isinstance(state, AbsenceState) else repr(state)
     dated = observation.observed_on
     if isinstance(dated, str) and dated:
         tail = f", {dated!r}"
@@ -287,7 +296,11 @@ def intake_probe_inputs() -> tuple[tuple[IntakeCode, object], ...]:
         ),
         (
             IntakeCode.UNTYPED_STATE,
-            (AbsenceObservation("unasked-question", json.loads('"NAMED"'), "a bare string"),),
+            (
+                AbsenceObservation(
+                    "unasked-question", json.loads('"NAMED"'), "a bare string"
+                ),
+            ),
         ),
         (
             IntakeCode.RESERVED_STATE,
@@ -359,14 +372,14 @@ def intake_reachability_battery(
         intake_probe_inputs() if probe_inputs is None else probe_inputs
     ):
         report = assess_absence(supplied, as_of=WORKED_AS_OF)
-        event = next(
-            (item for item in report.intake_events if item.code is code), None
-        )
+        event = next((item for item in report.intake_events if item.code is code), None)
         if event is None:
             raise ValueError(f"intake probe for {code.value} produced no such event")
         observations = supplied if isinstance(supplied, tuple) else (supplied,)
         rendered = " + ".join(_render_observation(item) for item in observations)
         probes.append(IntakeProbe(code, rendered, event))
     if tuple(probe.code for probe in probes) != tuple(IntakeCode):
-        raise ValueError("the intake battery must cover every IntakeCode member, in order")
+        raise ValueError(
+            "the intake battery must cover every IntakeCode member, in order"
+        )
     return tuple(probes)

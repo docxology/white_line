@@ -17,6 +17,8 @@ from .overview import (
     scholarship_map,
 )
 
+from ...worked_examples import EXPIRY_DEMONSTRATION_NOTE
+
 
 @dataclass(frozen=True)
 class FigurePlate:
@@ -28,6 +30,8 @@ class FigurePlate:
     caption: str
     alt: str
     source: str
+    demonstrative: bool = False
+    demonstration_note: str = ""
 
 
 FIGURE_PLATES = (
@@ -131,9 +135,11 @@ FIGURE_PLATES = (
         "white_expiry_queue",
         expiry_queue,
         "fig:white-expiry-queue",
-        "The refresh queue computed by white_line.analysis.expiry_horizon over one assessed report: every current dated NAMED finding, ranked nearest-boundary-first, with its kind shown by color and by marker shape, its age drawn as a filled portion of its own review horizon, and its remaining days stated in words. The helper's two documented omissions are drawn as labeled bands rather than dropped: a naming the evaluator could not date cannot expire, and a naming already past its horizon is reported UNRESOLVED. Queue position is a review cadence, not importance, risk, or a completeness score.",
-        "Ranked refresh queue of current dated namings with kind markers, horizon bars, and remaining-day counts, above two labeled bands listing the undated and already-decayed namings the queue omits.",
-        "white_line.analysis.expiry_horizon over a live assess_absence report",
+        "A demonstration refresh queue computed by white_line.analysis.expiry_horizon over the constructed expiry_report() fixture: every current dated NAMED finding in that fixture, ranked nearest-boundary-first, with its kind shown by color and by marker shape, its age drawn as a filled portion of its own review horizon, and its remaining days stated in words. The helper's two documented omissions are drawn as labeled bands rather than dropped: a naming the evaluator could not date cannot expire, and a naming already past its horizon is reported UNRESOLVED. This is a demonstration fixture over supplied input, not accumulated review history; queue position is a review cadence, not importance, risk, or a completeness score.",
+        "Demonstration refresh queue over a constructed fixture: ranked current dated namings with kind markers, horizon bars, and remaining-day counts, above two labeled bands listing the fixture's undated and already-decayed namings; not accumulated review history.",
+        "white_line.analysis.expiry_horizon over white_line.worked_examples.expiry_report (demonstration fixture; not accumulated review history)",
+        demonstrative=True,
+        demonstration_note=EXPIRY_DEMONSTRATION_NOTE,
     ),
     FigurePlate(
         "white_horizon_dispersion",

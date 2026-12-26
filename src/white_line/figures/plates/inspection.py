@@ -16,6 +16,7 @@ from ...model import AbsenceObservation, AbsenceState, WhiteReport
 from ...registry import WHITE_RECORDS
 from ...worked_examples import (
     EXPIRY_AS_OF,
+    EXPIRY_DEMONSTRATION_NOTE,
     WORKED_AS_OF,
     expiry_observations,
     expiry_report,
@@ -50,8 +51,10 @@ from .overview import live_kinds
 #: is not a queue entry. Drawing them as labeled bands rather than dropping
 #: them is the point: an omitted record is exactly the thing this instrument
 #: exists to keep visible.
-_UNDATED_BAND = "UNDATED NAMING — cannot expire, so it never enters the queue"
-_DECAYED_BAND = "ALREADY DECAYED — past its horizon, so the ledger reports UNRESOLVED"
+_UNDATED_BAND = (
+    "UNDATED NAMING IN THIS FIXTURE — cannot expire, so it never enters the queue"
+)
+_DECAYED_BAND = "ALREADY DECAYED IN THIS FIXTURE — past its horizon, so the ledger reports UNRESOLVED"
 
 
 def _record_titles() -> dict[str, str]:
@@ -73,6 +76,10 @@ def omitted_namings(
     "already decayed" would misreport what the ledger did. The band split is
     therefore taken from the observation's asserted state together with the
     finding the assessor returned.
+
+    This helper classifies one supplied report and observation set; it does
+    not read or accumulate review history. The refresh-queue plate calls it on
+    the constructed demonstration fixture and labels the result accordingly.
 
     Returns:
         Sorted ids of namings that could not be dated, and of namings the
@@ -107,7 +114,9 @@ def expiry_queue() -> str:
     date, and sits in the decayed band when its naming already aged past the
     record's horizon. The three groups therefore partition the supplied
     namings by construction, and the plate reports that partition rather than
-    asserting it.
+    asserting it. The report is the constructed demonstration fixture
+    ``expiry_report()``, not accumulated review history, and the plate states
+    that explicitly.
     """
 
     report = expiry_report()
@@ -130,27 +139,34 @@ def expiry_queue() -> str:
 
     parts = _open(1600, height)
     parts += [
-        _text(110, 88, "THE REFRESH QUEUE", 26, VIOLET, "700"),
-        _text(110, 140, "Which naming comes due first", 40, INK, "700"),
+        _text(110, 88, "DEMONSTRATION REFRESH QUEUE", 26, VIOLET, "700"),
+        _text(
+            110,
+            140,
+            "Constructed fixture — not accumulated review history",
+            40,
+            INK,
+            "700",
+        ),
         _text(
             110,
             186,
-            f"expiry_horizon over one assessed report: {len(entries)} current dated namings, "
-            f"ranked nearest-boundary-first.",
+            f"expiry_horizon over the demonstration fixture derived from expiry_observations(): "
+            f"{len(entries)} current dated namings,",
             22,
             MUTED,
         ),
         _text(
             110,
             216,
-            "A queue position is a review cadence, not a measure of importance or risk.",
+            "ranked nearest-boundary-first. A queue position is a review cadence, not importance or risk.",
             22,
             MUTED,
         ),
         _text(
             110,
             266,
-            f"COMPUTED THROUGH assess_absence · REVIEW DATE {EXPIRY_AS_OF} · A REFRESH SCHEDULE, NOT A COMPLETENESS OR SAFETY SCORE",
+            f"DEMONSTRATION FIXTURE · assess_absence · REVIEW DATE {EXPIRY_AS_OF} · NOT ACCUMULATED REVIEW HISTORY",
             18,
             TEAL,
             "700",
@@ -219,7 +235,7 @@ def expiry_queue() -> str:
             _text(
                 140,
                 rule_top + 84,
-                "The two bands are drawn, not dropped: an omitted naming is still a naming a reviewer supplied.",
+                EXPIRY_DEMONSTRATION_NOTE,
                 20,
                 INK,
             ),

@@ -52,9 +52,7 @@ def main() -> int:
         )
         smallest = min(label.size for label in labels)
         printed = point_size(smallest, canvas_w, rendered_in)
-        overflow = [
-            label for label in labels if label.right_edge > canvas_w - 8
-        ]
+        overflow = [label for label in labels if label.right_edge > canvas_w - 8]
         flag = "" if printed >= MINIMUM_POINT_SIZE else "  << UNDER GATE"
         print(
             f"{plate.name:32} {canvas_w}x{canvas_h:<5} w={fraction:<5} "

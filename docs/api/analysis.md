@@ -12,10 +12,11 @@ before interpreting them.
 | `reconciliation_matrix()`, `ASSERTABLE_STATES` | Returns the ordered-pair table for the three states accepted in observations. The result for each pair is the more cautious assertion. |
 | `events_tally(report)` | Returns one count per `IntakeCode`, including zero counts. |
 | `coverage_matrix(report)` | Returns a kind-by-state cross-tabulation with every cell present. |
-| `expiry_horizon(report, records=WHITE_RECORDS)` | Returns `ExpiryEntry` records for still-current dated namings ordered by days remaining. Entries carry ID, kind, retained date, horizon, age, and days remaining. It requires the producing registry and can raise `ValueError` on invalid or inconsistent report bindings. |
+| `expiry_horizon(report, records=WHITE_RECORDS)` | Returns `ExpiryEntry` records for still-current dated namings in the one supplied report, ordered by days remaining. Entries carry ID, kind, retained date, horizon, age, and days remaining. It requires the producing registry, can raise `ValueError` on invalid or inconsistent report bindings, and does not read or accumulate review history; the refresh-queue figure uses a labeled demonstration fixture, not accumulated review history. |
 
 The [distributional manuscript chapter](../manuscript/04b_distributional_views.md)
 shows how these views are used. The [worked fixture APIs](tooling.md#worked-fixtures)
-share deterministic examples with tests and figures.
+share deterministic examples with tests and figures; the expiry example is an
+explicit demonstration fixture, not accumulated review history.
 
 [API index](README.md)

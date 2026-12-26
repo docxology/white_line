@@ -250,11 +250,14 @@ measure coverage, completeness, diligence, safety, or negligence.
 
 ### Expiry horizon
 
-`expiry_horizon` is a refresh schedule for current dated namings. This
-purpose-built report contains one fresh naming, one undated naming, and one
-naming already past its horizon. Only the fresh naming appears: an undated
-naming has no age to schedule, while the old one is already reported
-`UNRESOLVED`.
+`expiry_horizon` is a refresh schedule for current dated namings on one
+supplied report; it does not read or accumulate past review history. This
+purpose-built demonstration report contains one fresh naming, one undated
+naming, and one naming already past its horizon. Only the fresh naming appears:
+an undated naming has no age to schedule, while the old one is already reported
+`UNRESOLVED`. The refresh-queue figure uses a separate constructed
+`expiry_observations()` fixture and is labeled as a demonstration fixture, not
+accumulated review history.
 
 ```python
 from white_line import AbsenceObservation, AbsenceState, assess_absence

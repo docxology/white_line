@@ -47,9 +47,7 @@ UNDATED_OBJECT_NOTE = (
 )
 
 
-def usable_observation_date(
-    raw: object, review_date: date
-) -> tuple[date | None, str]:
+def usable_observation_date(raw: object, review_date: date) -> tuple[date | None, str]:
     """Resolve an ``observed_on`` value for staleness accounting.
 
     This is the single implementation of the manuscript's date-resolution rule

@@ -145,7 +145,13 @@ drawn as labeled bands beneath the queue rather than dropped, because a
 silently absent row would be a strange failure in a work about absence, and the
 undated naming is the one a reviewer is most likely to assume is current.
 
-![The refresh queue computed by `expiry_horizon` over one assessed report: every current dated `NAMED` finding, ranked nearest-boundary-first, with its kind shown by color and by marker shape, its age drawn as a filled portion of its own review horizon, and its remaining days stated in words. The helper's two documented omissions are drawn as labeled bands rather than dropped: a naming the evaluator could not date cannot expire, and a naming already past its horizon is reported `UNRESOLVED`. Queue position is a review cadence, not importance, risk, or a completeness score.](../../output/figures/white_expiry_queue.png){#fig:white-expiry-queue width=100%}
+The refresh-queue plate below is a demonstration fixture, not accumulated
+review history: it draws `expiry_horizon` over the constructed
+`worked_examples.expiry_observations()` input at the pinned
+`EXPIRY_AS_OF` review date. The helper itself reads only the report supplied
+to it; it does not read or accumulate past reviews.
+
+![Demonstration refresh queue computed by `expiry_horizon` over the constructed demonstration fixture (`expiry_report`), not accumulated review history: every current dated `NAMED` finding in that fixture, ranked nearest-boundary-first, with its kind shown by color and by marker shape, its age drawn as a filled portion of its own review horizon, and its remaining days stated in words. The helper's two documented omissions are drawn as labeled bands rather than dropped: a naming the evaluator could not date cannot expire, and a naming already past its horizon is reported `UNRESOLVED`. This is a demonstration fixture over supplied observations, not observed review activity; queue position is a review cadence, not importance, risk, or a completeness score.](../../output/figures/white_expiry_queue.png){#fig:white-expiry-queue width=100%}
 
 The queue ranks by days remaining, not by weight. A record near the top is one
 the ledger will ask about soon, which is a statement about the cadence its

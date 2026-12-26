@@ -27,7 +27,13 @@ nothing here is submodule-only.
   ReviewDirective`, and `review_directives(report) -> tuple[ReviewDirective,
   ...]`. Directives name bounded follow-up, never approval or safety status.
 - `registry.py`: `WHITE_RECORDS`, `record_ids() -> tuple[str, ...]`, and
-  `records_by_kind() -> dict[AbsenceKind, tuple[AbsenceRecord, ...]]`.
+  `records_by_kind() -> dict[AbsenceKind, tuple[AbsenceRecord, ...]]` load from
+  package data `data/registry.json`. `REGISTRY_DATA_SCHEMA`,
+  `REGISTRY_DATA_RESOURCE`, `RegistryData`, `RegistryValidationError`,
+  `load_registry_data(path=None) -> RegistryData`, and
+  `validate_registry_document(document) -> RegistryData` provide the versioned
+  schema, field, duplicate-ID, kind, horizon, provenance, and digest validation.
+  See [docs/registry-contract.md](../../docs/registry-contract.md).
 - `invariants.py`: `all_ledger_checks(records=WHITE_RECORDS) ->
   tuple[LedgerCheck, ...]`, `ledger_sound(records=WHITE_RECORDS) -> bool`, and
   per-invariant checks `ids_are_distinct`, `ids_are_canonical_slugs`,
@@ -68,12 +74,20 @@ nothing here is submodule-only.
   and `FORMALISM_PREFIXES` read the manuscript's fenced formalism blocks the
   way the renderer's numbering filter does, so the audit and the tests share
   one reading.
-- `worked_examples.py`: `WORKED_AS_OF`, `worked_intake_observations() ->
+- `worked_examples.py`: `EXPIRY_DEMONSTRATION_NOTE` labels the refresh-queue
+  fixture as demonstration-only, not accumulated review history;
+  `WORKED_AS_OF`, `worked_intake_observations() ->
   tuple[object, ...]`, and `worked_report() -> WhiteReport` are the shared
   deterministic documentation and figure fixture; `EXPIRY_AS_OF`/
   `expiry_observations()`/`expiry_report()`, `intake_reachability_battery()`,
   and `scoring_branch_observations()`/`scoring_branch_battery()` back the
   expiry, reachability, and branch-coverage figures.
+ - `links.py`: `docs_link_report(project_root) -> dict[str, Any]`,
+  `load_generated_figure_manifest(project_root)`,
+  `validate_generated_figure_manifest(document)`, and
+  `GeneratedFigureManifest` audit relative Markdown links while reporting
+  missing generated figures declared in `data/generated_figures.json` with the
+  `scripts/build_figures.py` remedy rather than as dead links.
 - `audit.py`: `audit_project(project_root) -> dict[str, Any]`,
   `digest_inputs(project_root) -> tuple[str, list[str]]`,
   `figure_link_errors(...) -> list[str]`, `manifest_blocking_errors(errors) ->

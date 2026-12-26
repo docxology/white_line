@@ -1,0 +1,99 @@
+{
+  "schema_version": "white-line.registry-data/1.0",
+  "ledger_version": "2026.07",
+  "provenance": {
+    "source": "Migrated verbatim from the source-configured Python tuple WHITE_RECORDS in src/white_line/registry.py; this file is the editable registry source of truth.",
+    "contract": "docs/registry-contract.md"
+  },
+  "records_digest": "11047a641a8e80c985f2bbd8a45b67a0e67048b235020aa52aa46da1cc02682a",
+  "records": [
+    {
+      "id": "unobserved-dependency",
+      "title": "Unobserved dependency",
+      "kind": "EPISTEMIC",
+      "description": "A condition, dataset, actor, or system dependency has not been observed.",
+      "prompt": "Which inputs has no one actually looked at?",
+      "review_horizon_days": 90
+    },
+    {
+      "id": "unmeasured-uncertainty",
+      "title": "Unmeasured uncertainty",
+      "kind": "EPISTEMIC",
+      "description": "A reported result carries no stated error, confidence, or variance, so its precision is unknown.",
+      "prompt": "What would change if the error bars turned out to be wide?",
+      "review_horizon_days": 120
+    },
+    {
+      "id": "missing-null-results",
+      "title": "Missing null results",
+      "kind": "EPISTEMIC",
+      "description": "Failed attempts and dead ends that shaped the work are absent from the record.",
+      "prompt": "Which failures taught the most, and where are they written down?",
+      "review_horizon_days": 180
+    },
+    {
+      "id": "unasked-question",
+      "title": "Unasked question",
+      "kind": "EPISTEMIC",
+      "description": "A question that would materially test the work has not been posed.",
+      "prompt": "What question is being avoided because the answer could be costly?",
+      "review_horizon_days": 90
+    },
+    {
+      "id": "withheld-material",
+      "title": "Withheld material",
+      "kind": "ETHICAL",
+      "description": "Material is intentionally not disclosed because disclosure could violate consent, safety, or a duty of care.",
+      "prompt": "What duty of care keeps this closed, and who reviews that boundary?",
+      "review_horizon_days": 180
+    },
+    {
+      "id": "silenced-perspective",
+      "title": "Unrepresented perspective",
+      "kind": "ETHICAL",
+      "description": "A person or perspective affected by the work is not represented in the available account.",
+      "prompt": "Who bears the consequences of this work but has no voice in this account?",
+      "review_horizon_days": 120
+    },
+    {
+      "id": "uncredited-labor",
+      "title": "Uncredited labor",
+      "kind": "ETHICAL",
+      "description": "Labor, care, or prior art that made the work possible is not credited in the account.",
+      "prompt": "Whose work is load-bearing here without being named?",
+      "review_horizon_days": 180
+    },
+    {
+      "id": "unacknowledged-limit",
+      "title": "Unacknowledged limitation",
+      "kind": "ETHICAL",
+      "description": "A known limitation that affects people who rely on the work is not stated where they would see it.",
+      "prompt": "Where would a reader first need this caveat, and is it there?",
+      "review_horizon_days": 90
+    },
+    {
+      "id": "negative-space",
+      "title": "Contemplative negative space",
+      "kind": "CONTEMPLATIVE",
+      "description": "The work leaves room for what cannot be usefully named, measured, or possessed as a claim.",
+      "prompt": "What is this work deliberately leaving open rather than claiming?",
+      "review_horizon_days": 365
+    },
+    {
+      "id": "fallow-ground",
+      "title": "Fallow ground",
+      "kind": "CONTEMPLATIVE",
+      "description": "A line of work is deliberately left unworked for a season so that it can rest and ripen.",
+      "prompt": "What is being left unworked right now, and until when?",
+      "review_horizon_days": 365
+    },
+    {
+      "id": "ineffable-remainder",
+      "title": "Ineffable remainder",
+      "kind": "CONTEMPLATIVE",
+      "description": "What the work points toward exceeds what its language can carry; the remainder is left unsaid rather than approximated.",
+      "prompt": "What is tempting to over-state simply to have said something?",
+      "review_horizon_days": 365
+    }
+  ]
+}

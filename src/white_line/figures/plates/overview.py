@@ -215,7 +215,13 @@ def scholarship_map() -> str:
         parts.extend(
             [
                 _rect(
-                    110, y, 1380, row_h - 16, PANEL if index % 2 == 0 else CREAM, LINE, 1
+                    110,
+                    y,
+                    1380,
+                    row_h - 16,
+                    PANEL if index % 2 == 0 else CREAM,
+                    LINE,
+                    1,
                 ),
                 f'<path d="M140 {y + 66} C 178 {y + 40}, 224 {y + 92}, 274 {y + 64}" fill="none" stroke="{color}" stroke-width="7" stroke-linecap="round"/>',
                 _text(300, y + 42, title, 21, color, "700"),
@@ -556,7 +562,11 @@ def review_atlas() -> str:
     parts.extend(
         [
             _text(
-                140, panel_top + panel_h - 76, "The kind is a scope boundary,", 18, MUTED
+                140,
+                panel_top + panel_h - 76,
+                "The kind is a scope boundary,",
+                18,
+                MUTED,
             ),
             _text(140, panel_top + panel_h - 44, "not a severity score.", 18, MUTED),
             _rect(660, stage_top, 360, 96, CREAM, TEAL, 3),

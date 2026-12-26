@@ -100,11 +100,15 @@ def project_facets(facets: WitnessFacets) -> AbsenceState:
     stated withholding is not a state this ledger can have recorded.
     """
 
-    if (not isinstance(facets, WitnessFacets)
-            or not isinstance(facets.settlement, EpistemicSettlement)
-            or not isinstance(facets.disclosure, DisclosureStance)
-            or not isinstance(facets.temporality, TemporalStatus)):
-        raise ValueError("facets require typed settlement, disclosure, and temporality enums")
+    if (
+        not isinstance(facets, WitnessFacets)
+        or not isinstance(facets.settlement, EpistemicSettlement)
+        or not isinstance(facets.disclosure, DisclosureStance)
+        or not isinstance(facets.temporality, TemporalStatus)
+    ):
+        raise ValueError(
+            "facets require typed settlement, disclosure, and temporality enums"
+        )
     if facets.disclosure is DisclosureStance.WITHHELD:
         return AbsenceState.WITHHELD
     if facets.settlement is EpistemicSettlement.UNDISCLOSED:

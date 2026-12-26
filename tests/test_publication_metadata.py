@@ -47,9 +47,7 @@ def _config_field(section: str, name: str) -> str:
             match = re.match(rf'\s+{re.escape(name)}:\s*"([^"]+)"\s*$', line)
             if match:
                 return match.group(1)
-    raise AssertionError(
-        f"{section}.{name} not found in docs/manuscript/config.yaml"
-    )
+    raise AssertionError(f"{section}.{name} not found in docs/manuscript/config.yaml")
 
 
 def _config_paper_version() -> str:
@@ -58,7 +56,7 @@ def _config_paper_version() -> str:
 
 def _cff_identifiers(kind: str) -> list[str]:
     pattern = re.compile(
-        rf'^[ \t]*- type: {re.escape(kind)}[ \t]*\n'
+        rf"^[ \t]*- type: {re.escape(kind)}[ \t]*\n"
         rf'[ \t]*value: "([^"]+)"[ \t]*$',
         re.MULTILINE,
     )

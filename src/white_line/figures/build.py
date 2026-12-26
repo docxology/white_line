@@ -70,7 +70,7 @@ def _write_registry(figure_dir: Path) -> Path:
     return path
 
 
-def _write_figure_registry(figure_dir: Path, metadata: list[dict[str, str]]) -> Path:
+def _write_figure_registry(figure_dir: Path, metadata: list[dict[str, object]]) -> Path:
     path = figure_dir / "figure_registry.json"
     path.write_text(
         json.dumps(
@@ -125,7 +125,7 @@ def build_figures(project_root: Path | None = None) -> list[Path]:
     figure_dir = root / "output" / "figures"
     figure_dir.mkdir(parents=True, exist_ok=True)
     produced: list[Path] = []
-    metadata: list[dict[str, str]] = []
+    metadata: list[dict[str, object]] = []
     for plate in FIGURE_PLATES:
         svg_path = figure_dir / f"{plate.name}.svg"
         png_path = figure_dir / f"{plate.name}.png"
@@ -146,6 +146,8 @@ def build_figures(project_root: Path | None = None) -> list[Path]:
                 "source_digest": registry_digest(WHITE_RECORDS),
                 "png_digest": artifact_digest(png_path),
                 "svg_digest": artifact_digest(svg_path),
+                "demonstrative": plate.demonstrative,
+                "demonstration_note": plate.demonstration_note,
             }
         )
     produced.append(_write_registry(figure_dir))

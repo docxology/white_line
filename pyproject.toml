@@ -18,6 +18,9 @@ dev = [
     "ruff>=0.17.2",
 ]
 
+[tool.setuptools.package-data]
+white_line = ["data/*.json"]
+
 [tool.ruff]
 # Target the declared Python floor, including syntax checks on newer hosts.
 target-version = "py311"

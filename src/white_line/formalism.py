@@ -257,9 +257,7 @@ def declared_prefixes(blocks: tuple[FormalismBlock, ...]) -> frozenset[str]:
     """
 
     return frozenset(
-        label.split(":", 1)[0]
-        for block in blocks
-        if ":" in (label := block.label)
+        label.split(":", 1)[0] for block in blocks if ":" in (label := block.label)
     ) | {"sec", "fig"}
 
 
@@ -295,9 +293,7 @@ def hand_written_numbers(text: str) -> tuple[str, ...]:
     goes stale the moment a block is inserted above it.
     """
 
-    return tuple(
-        match.group(0) for match in _HAND_NUMBER_RE.finditer(strip_code(text))
-    )
+    return tuple(match.group(0) for match in _HAND_NUMBER_RE.finditer(strip_code(text)))
 
 
 def read_manuscript(manuscript_dir: Path) -> dict[str, str]:

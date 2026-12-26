@@ -72,7 +72,9 @@ def test_every_script_fails_closed_on_input_it_does_not_define(
     assert "usage:" in completed.stderr.lower(), completed.stderr[:200]
 
 
-@pytest.mark.parametrize("script", ("check_registry.py", "check_figure_layout.py"))
+@pytest.mark.parametrize(
+    "script", ("check_registry.py", "check_figure_layout.py", "check_docs_links.py")
+)
 def test_the_read_only_checks_still_succeed_on_real_input(script: str) -> None:
     """Positive control: the refusal above is not a blanket failure."""
 
@@ -138,7 +140,9 @@ def test_require_render_turns_the_deferred_errors_back_into_a_failure(
     """The post-render gate must not be softened by the pre-render carve-out."""
 
     root = _source_only_tree(tmp_path)
-    completed = _run("audit_project.py", ["--project-root", str(root), "--require-render"])
+    completed = _run(
+        "audit_project.py", ["--project-root", str(root), "--require-render"]
+    )
     assert completed.returncode == 1, completed.stdout[-600:]
     assert "output/pdf/white_line_combined.pdf is missing" in completed.stdout
 

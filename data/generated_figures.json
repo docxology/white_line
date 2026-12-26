@@ -1,0 +1,25 @@
+{
+  "schema_version": "white-line.generated-figures/1.0",
+  "generator": "scripts/build_figures.py",
+  "build_command": "uv run --locked python scripts/build_figures.py",
+  "output_directory": "output/figures",
+  "figures": [
+    "white_cover_art.png",
+    "white_absence_layers.png",
+    "white_registry_taxonomy.png",
+    "white_review_atlas.png",
+    "white_scholarship_map.png",
+    "white_state_machine.png",
+    "white_reason_trail.png",
+    "white_caution_ladder.png",
+    "white_review_protocol.png",
+    "white_decay_timeline.png",
+    "white_conflict_lattice.png",
+    "white_distribution_panels.png",
+    "white_expiry_queue.png",
+    "white_horizon_dispersion.png",
+    "white_invariant_battery.png",
+    "white_facets_lattice.png",
+    "white_intake_reachability.png"
+  ]
+}

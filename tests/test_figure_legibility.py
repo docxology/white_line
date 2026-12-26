@@ -217,7 +217,9 @@ def test_the_overflow_check_rejects_a_label_placed_past_the_edge() -> None:
 
 
 def test_horizon_day_badges_stay_inside_their_kind_panels() -> None:
-    plate = next(item for item in FIGURE_PLATES if item.name == "white_horizon_dispersion")
+    plate = next(
+        item for item in FIGURE_PLATES if item.name == "white_horizon_dispersion"
+    )
     root = ET.fromstring(plate.render())
     namespace = "{http://www.w3.org/2000/svg}"
     expected = Counter(f"{record.review_horizon_days} days" for record in WHITE_RECORDS)

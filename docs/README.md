@@ -25,6 +25,9 @@ the root [README.md](../README.md) and its working rules are in
   explicit non-claims.
 - [reproducibility.md](reproducibility.md) — source, figure, render, and audit
   ordering for a reviewable publication bundle.
+- [registry-contract.md](registry-contract.md) — the versioned editable
+  registry data file, validation rules, canonical digest binding, and edit
+  workflow.
 - [visual_language.md](visual_language.md) — the editorial visual system,
   non-claim safeguards, and preview/promotion workflow for generated figures.
 - [scholarship_map.md](scholarship_map.md) — the scholarship-to-design
@@ -40,7 +43,8 @@ the root [README.md](../README.md) and its working rules are in
   verification commands for this folder.
 
 The typed vocabulary lives in `src/white_line/model/`, the eleven-record
-ledger in `src/white_line/registry.py`, the staged assessor in
+ledger in `src/white_line/registry.py` loaded from package data
+`src/white_line/data/registry.json`, the staged assessor in
 `src/white_line/assessor.py`, the structural checks in
 `src/white_line/invariants.py`, and the canonical serialization plus review
 manifest in `src/white_line/serialization.py`. The bounded human follow-up
@@ -65,7 +69,10 @@ so the audit and the tests share one reading of them.
 `white_line.figures.build_figures` writes its assets to `output/figures/`, and
 `white_line.audit.audit_project` checks source/render agreement;
 `scripts/build_figures.py` and `scripts/audit_project.py` are their
-command-line entry points. The plate count lives in
+command-line entry points. `white_line.links.docs_link_report` audits relative
+Markdown links with the generated-figure manifest at
+`data/generated_figures.json`; `scripts/check_docs_links.py` is its
+command-line entry point. The plate count lives in
 [development.md](development.md) and in `tests/test_figures.py`, the only two
 places to update when a plate is added.
 

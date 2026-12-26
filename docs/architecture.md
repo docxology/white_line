@@ -6,7 +6,7 @@ White Line is a small modular package under `src/white_line/`:
 | --- | --- |
 | `model/` | Typed vocabulary: `kinds.py` (`AbsenceKind`, `AbsenceState`, `caution_rank`), `records.py` (`AbsenceRecord`), `reports.py` (`AbsenceObservation`, `IntakeCode`, `IntakeEvent` — whose `IntakeEvent.displaced_state` field keeps a reconciled-away assertion typed and co-present — `AbsenceFinding`, `WhiteReport`) |
 | `models.py` | Public alias of `model/`; `white_line.models` and `white_line.model` export the same names |
-| `registry.py` | The versioned ledger: eleven records across epistemic, ethical, and contemplative absence, each with a reviewer prompt and a review horizon |
+| `registry.py` | The versioned ledger: eleven records across epistemic, ethical, and contemplative absence, each with a reviewer prompt and a review horizon. The editable source is package data `data/registry.json`; `load_registry_data`/`validate_registry_document` validate schema, fields, IDs, kinds, horizons, provenance, and canonical digest at import, while `WHITE_RECORDS`, `record_ids()`, and `records_by_kind()` preserve their existing forms |
 | `assessor.py` | `assess_absence`: staged assessment (intake, reconciliation, findings), plus the named constant reasons `SCORING_REASONS`, `REASON_NOT_RECORDED`, `REASON_WITHHELD`, `REASON_UNBOUNDED_WITHHOLDING`, `REASON_UNRESOLVED`, and `REASON_NAMED` that the manuscript quotes verbatim |
 | `analysis.py` | Pure, additive views over a report: `decay_timeline`, `decay_transition_offsets`, `reconciliation_matrix`, `events_tally`, `coverage_matrix`, and `expiry_horizon` (returning `ExpiryEntry`); not a second assessor and not a score |
 | `protocol.py` | Bounded human follow-up directives; never an approval, compliance, or safety verdict |
@@ -18,6 +18,7 @@ White Line is a small modular package under `src/white_line/`:
 | `invariants.py` | Structural soundness battery over the registry, plus `defect_registries` and `invariant_defect_battery`, which run every check over a registry carrying exactly the defect it guards against and return one `DefectProbe` per check |
 | `worked_examples.py` | `WORKED_AS_OF`/`worked_intake_observations`/`worked_report`, `EXPIRY_AS_OF`/`expiry_observations`/`expiry_report`, `intake_reachability_battery`, and `scoring_branch_observations`/`scoring_branch_battery` (returning `ScoringProbe`): the shared deterministic input sets behind the documentation recipes and the figures. Each is an input set, never a stored result |
 | `audit.py` | `audit_project`, `digest_inputs`, `figure_link_errors`, `manifest_blocking_errors`, and `write_source_manifest`: the source, figure, and rendered-bundle consistency gate; it checks structural agreement, not the truth of any observation |
+| `links.py` | `docs_link_report`, `load_generated_figure_manifest`, and `validate_generated_figure_manifest`: audits relative Markdown links while treating targets declared in `data/generated_figures.json` and missing before `scripts/build_figures.py` as a clear build prerequisite; unexplained dead links and escaping links remain errors |
 | `figures/` | Deterministic schematics built from the versioned registry: `build_figures`, `FIGURE_PLATES`, and `FigurePlate`. `canvas.py` holds the legibility floor and canvas-width cap, `metrics.py` reads rendered plates back, and `legibility.py` converts a canvas size into a printed point size; the figures are schematics of the ledger, not evidence |
 | `formalism.py` | Reads the manuscript's fenced formalism blocks the way the renderer's filter does: `parse_blocks` returns a `FormalismBlock` per block with the number that will be printed, `declared_prefixes` and `split_citations` separate formalism references from bibliography keys, `hand_written_numbers` and `strip_code` find numbers written into prose, and `read_manuscript` loads the sources. `FORMALISM_TITLES` and `FORMALISM_PREFIXES` pin the kind-to-title and kind-to-prefix tables |
 | `version.py` | `__version__` (package), `LEDGER_VERSION` (registry content), and `LEDGER_VERSION_DIGEST`, the pinned registry digest that makes the bump instruction an audit failure rather than a convention |
@@ -146,5 +147,7 @@ independent of record order and changes when any record's content changes.
 `WhiteReport` also carries the review date and digest of the registry used to
 produce it. Store those values with a review record, re-run
 `scripts/check_registry.py` later, and silent registry edits surface as a
-digest mismatch. This is a review and drift-detection instrument for the
-ledger's own content; it has no security or safety semantics.
+digest mismatch. The editable registry data file binds the same digest in its
+`records_digest` field; schema, provenance, and edit workflow are documented in
+[registry-contract.md](registry-contract.md). This is a review and drift-detection
+instrument for the ledger's own content; it has no security or safety semantics.
