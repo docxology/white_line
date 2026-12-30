@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [2026.12.29] (planned)
+
+### Changed
+
+- Use calendar versions for new development. Existing release tags, dates and archive identifiers stay with their original editions.
+
 - Repository-standard documentation and verification work: restored API
   reference links, generated a canonical `white_line` API index with
   `scripts/build_api_docs.py`, declared dual MIT/CC-BY-4.0 license metadata,
