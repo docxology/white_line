@@ -1,8 +1,8 @@
 # Versioning and releases
 
-white_line uses Semantic Versioning (or calendar versioning where declared). The current version is `0.9.2`.
+White Line uses calendar versioning (`YYYY.MM.DD[.N]`). The planned version is `2026.12.29`.
 
-The version must agree in `pyproject.toml` (or the package manifest), the package `__version__` when present, `CITATION.cff`, and the newest released `CHANGELOG.md` heading:
+The version must agree in `pyproject.toml` (or the package manifest), the package `__version__` when present, `CITATION.cff`, and the latest numbered `CHANGELOG.md` heading:
 
 ```bash
 python scripts/check_versioning.py --root .

@@ -97,8 +97,15 @@ def test_archived_and_previous_archive_identifiers_agree() -> None:
     zenodo = json.loads(ZENODO.read_text(encoding="utf-8"))
     publication = PUBLICATION.read_text(encoding="utf-8")
 
-    assert archived_version == __version__
-    assert archived_doi in _cff_identifiers("doi")
+    assert archived_version == "0.9.2"
+    assert archived_version != __version__
+    assert _config_field("publication", "release_status") == "unreleased"
+    assert archived_doi == "10.5281/zenodo.24124429"
+    assert archived_doi not in _cff_identifiers("doi")
+    assert _cff_reference_has(archived_version, archived_doi)
+    current, historical = CITATION.read_text(encoding="utf-8").split("references:", 1)
+    assert "date-released:" not in current
+    assert 'date-released: "2026-11-09"' in historical.split("  - type: software")[1]
     assert _cff_reference_has("0.9.1", legacy_doi)
     assert _cff_reference_has("0.7.0", previous_doi)
     related = {
@@ -235,8 +242,9 @@ def test_codemeta_matches_release_metadata_and_both_licenses() -> None:
         meta["description"]
         == "An absence ledger for unknowns, restraint, and negative space"
     )
-    assert meta["datePublished"] == "2026-11-09"
-    assert "dateCreated" not in meta and "dateModified" not in meta
+    assert "datePublished" not in meta and "dateCreated" not in meta
+    assert meta["dateModified"] == _config_field("paper", "date")
+    assert meta["dateModified"] == "-".join(__version__.split(".")[:3])
     assert set(meta["license"]) == {
         "https://spdx.org/licenses/MIT",
         "https://spdx.org/licenses/CC-BY-4.0",

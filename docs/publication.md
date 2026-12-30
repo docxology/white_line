@@ -2,6 +2,8 @@
 
 ## How to cite
 
+Cite development version 2026.12.29 by its repository URL and exact Git revision. The new source has no assigned release DOI.
+
 For source version 0.9.2, cite the verified Zenodo source archive:
 
 > Friedman, D. A. (2026). *White Line: A Typed Ledger for the Edge of the Claim* (version
