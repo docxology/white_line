@@ -177,3 +177,60 @@ def test_check_docs_links_script_fails_for_an_unexplained_dead_link(
     payload = json.loads(completed.stdout)
     assert payload["passed"] is False
     assert any("points at nothing" in error for error in payload["errors"])
+
+
+@pytest.mark.parametrize("root_is_file", [False, True])
+def test_check_docs_links_rejects_an_invalid_root(
+    tmp_path: Path, root_is_file: bool
+) -> None:
+    root = tmp_path / "not-a-project"
+    if root_is_file:
+        root.write_text("A file, not a project directory.\n", encoding="utf-8")
+
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "scripts/check_docs_links.py",
+            "--project-root",
+            str(root),
+        ],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert completed.returncode == 1, completed.stderr
+    payload = json.loads(completed.stdout)
+    assert payload["passed"] is False
+    assert payload["scanned_files"] == 0
+    assert payload["errors"] == [f"project root is not a directory: {root.resolve()}"]
+
+
+@pytest.mark.parametrize("fence", ["````", "~~~~"])
+def test_doc_links_ignore_fenced_examples(tmp_path: Path, fence: str) -> None:
+    (tmp_path / "README.md").write_text(
+        "\n".join(
+            [
+                "[Actual link before code](first.md)",
+                f"  {fence}markdown",
+                "[Example link](placeholder.md)",
+                fence[:-1],
+                "[Example after shorter marker](another-placeholder.md)",
+                f"{fence} still code",
+                "[Example after non-closing marker](last-placeholder.md)",
+                f"{fence} ",
+                "[Actual link after code](second.md)",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    report = docs_link_report(tmp_path)
+
+    assert report["passed"] is False
+    assert report["unresolvable_links"] == [
+        "README.md -> first.md",
+        "README.md -> second.md",
+    ]

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
@@ -45,6 +46,7 @@ SKIP_DIRECTORIES = frozenset(
 )
 
 MARKDOWN_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+MARKDOWN_FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
 _MANIFEST_FIELDS = (
@@ -208,23 +210,55 @@ def source_markdown_files(root: Path) -> list[Path]:
     return found
 
 
+def _outside_fenced_code(text: str) -> Iterator[str]:
+    """Yield contiguous Markdown source between top-level fenced code blocks."""
+
+    fence = ""
+    lines: list[str] = []
+    for line in text.splitlines(keepends=True):
+        match = MARKDOWN_FENCE_RE.match(line.rstrip("\r\n"))
+        if fence:
+            if match is not None:
+                marker, info = match.groups()
+                if (
+                    marker[0] == fence[0]
+                    and len(marker) >= len(fence)
+                    and not info.strip()
+                ):
+                    fence = ""
+            continue
+
+        if match is not None:
+            marker, info = match.groups()
+            if marker[0] == "~" or "`" not in info:
+                if lines:
+                    yield "".join(lines)
+                    lines.clear()
+                fence = marker
+                continue
+        lines.append(line)
+    if lines:
+        yield "".join(lines)
+
+
 def relative_link_targets(path: Path) -> list[str]:
-    """Return relative filesystem link targets in one Markdown file."""
+    """Return relative filesystem link targets outside fenced code."""
 
     targets: list[str] = []
-    for target in MARKDOWN_LINK_RE.findall(path.read_text(encoding="utf-8")):
-        if target.startswith("#") or SCHEME_RE.match(target):
-            continue
-        bare = target.split("#", 1)[0]
-        if bare:
-            targets.append(bare)
+    for section in _outside_fenced_code(path.read_text(encoding="utf-8")):
+        for target in MARKDOWN_LINK_RE.findall(section):
+            if target.startswith("#") or SCHEME_RE.match(target):
+                continue
+            bare = target.split("#", 1)[0]
+            if bare:
+                targets.append(bare)
     return targets
 
 
 def docs_link_report(project_root: Path) -> dict[str, Any]:
     """Audit relative Markdown links and generated-figure prerequisites.
 
-    ``passed`` is true when no escaping or unexplained unresolved link exists.
+    ``passed`` requires a directory and no escaping or unexplained unresolved links.
     Missing generated figures declared in the manifest are reported in
     ``missing_generated`` and ``warnings`` with the build command, not as dead
     links. A present generated figure renders as an ordinary passing link.
@@ -246,7 +280,13 @@ def docs_link_report(project_root: Path) -> dict[str, Any]:
     if manifest is None and manifest_error is None:
         manifest = _default_generated_figure_manifest()
 
-    for path in source_markdown_files(root):
+    if root.is_dir():
+        markdown_files = source_markdown_files(root)
+    else:
+        markdown_files = []
+        errors.append(f"project root is not a directory: {root}")
+
+    for path in markdown_files:
         source = path.relative_to(root).as_posix()
         for target in relative_link_targets(path):
             resolved = (path.parent / target).resolve()
@@ -306,7 +346,7 @@ def docs_link_report(project_root: Path) -> dict[str, Any]:
             "present": sorted(present_generated),
             "missing": sorted(missing_targets),
         },
-        "scanned_files": len(source_markdown_files(root)),
+        "scanned_files": len(markdown_files),
     }
 
 
