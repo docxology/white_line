@@ -273,3 +273,25 @@ def test_link_syntax_inside_inline_code_is_literal(tmp_path):
     assert docs_link_report(tmp_path)["unresolvable_links"] == [
         "README.md -> actual.md"
     ]
+
+
+def test_relative_paths_support_percent_encoding_and_balanced_parentheses(
+    tmp_path: Path,
+) -> None:
+    for name in ("review notes.txt", "figures(1).svg", "appendix#two.txt"):
+        (tmp_path / name).touch()
+    readme = tmp_path / "README.md"
+    readme.write_text(
+        "[notes](review%20notes.txt#heading)\n"
+        "[plate](figures(1).svg 'figure title')\n"
+        "[escaped](figures\\(1\\).svg)\n"
+        "[angle](<review notes.txt>)\n"
+        "[appendix][anchor]\n\n"
+        "[anchor]: appendix%23two.txt\n",
+        encoding="utf-8",
+    )
+    assert docs_link_report(tmp_path)["passed"]
+    (tmp_path / "figures(1).svg").unlink()
+    assert any(
+        "figures(1).svg" in error for error in docs_link_report(tmp_path)["errors"]
+    )

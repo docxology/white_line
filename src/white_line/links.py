@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from itertools import groupby
 from pathlib import Path
 from typing import Any, cast
+from urllib.parse import unquote
 
 from .formalism import _markdown_lines, _mask_code
 
@@ -48,6 +49,12 @@ SKIP_DIRECTORIES = frozenset(
 )
 
 MARKDOWN_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+_INLINE_OPEN_RE = re.compile(r"(?<!\\)\[(?:\\.|[^\\\]])*\]\(")
+_ANGLE_TARGET_RE = re.compile(r"<((?:\\.|[^<>\\\n])*)>")
+_LINK_END_RE = re.compile(
+    r"""(?:\s+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^()\\])*\)))?\s*\)"""
+)
+_ESCAPED_PUNCTUATION_RE = re.compile(r"\\([\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e])")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
 _REFERENCE_DEFINITION_RE = re.compile(
@@ -222,6 +229,39 @@ def _reference_key(label: str) -> str:
     return " ".join(label.split()).casefold()
 
 
+def _inline_links(block: str) -> list[tuple[int, int, str]]:
+    links: list[tuple[int, int, str]] = []
+    for opening in _INLINE_OPEN_RE.finditer(block):
+        if links and opening.start() < links[-1][1]:
+            continue
+        start = opening.end()
+        while start < len(block) and block[start] in " \t":
+            start += 1
+        if angle := _ANGLE_TARGET_RE.match(block, start):
+            target, end = angle[1], angle.end()
+        else:
+            end = start
+            depth = 0
+            while end < len(block):
+                char = block[end]
+                if char.isspace() or char in "<>" or (char == ")" and depth == 0):
+                    break
+                if char == "\\" and _ESCAPED_PUNCTUATION_RE.match(block, end):
+                    end += 2
+                    continue
+                if char == "(":
+                    depth += 1
+                elif char == ")":
+                    depth -= 1
+                end += 1
+            if depth:
+                continue
+            target = block[start:end]
+        if closing := _LINK_END_RE.match(block, end):
+            links.append((opening.start(), closing.end(), target))
+    return links
+
+
 def relative_link_targets(path: Path) -> list[str]:
     """Return active inline and reference-style relative link targets."""
 
@@ -243,18 +283,21 @@ def relative_link_targets(path: Path) -> list[str]:
 
     targets = []
     for block in prose_blocks:
-        inline = list(MARKDOWN_LINK_RE.finditer(block))
-        links = [(match.start(), match[1]) for match in inline]
-        reference_text = MARKDOWN_LINK_RE.sub(lambda match: " " * len(match[0]), block)
-        for match in _REFERENCE_USE_RE.finditer(reference_text):
+        inline = _inline_links(block)
+        links = [(start, target) for start, _, target in inline]
+        reference_text = list(block)
+        for start, end, _ in inline:
+            reference_text[start:end] = " " * (end - start)
+        for match in _REFERENCE_USE_RE.finditer("".join(reference_text)):
             key = _reference_key(match[2] or match[1])
             if key in definitions:
                 links.append((match.start(), definitions[key]))
         for _, target in sorted(links):
+            target = _ESCAPED_PUNCTUATION_RE.sub(r"\1", target)
             if target.startswith("#") or SCHEME_RE.match(target):
                 continue
             if bare := target.split("#", 1)[0]:
-                targets.append(bare)
+                targets.append(unquote(bare))
     return targets
 
 
