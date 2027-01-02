@@ -28,6 +28,7 @@ can be a check on what will be printed.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -121,6 +122,23 @@ class FormalismBlock:
         return f"{head} ({self.title})" if self.title else head
 
 
+def _markdown_lines(text: str) -> Iterator[tuple[str, bool]]:
+    """Yield each line and whether it belongs to a fenced block, including its delimiters."""
+    fence = ""
+    for line in text.splitlines(keepends=True):
+        boundary = _CODE_FENCE_RE.match(line)
+        fenced = bool(fence)
+        if boundary:
+            run, tail = boundary.groups()
+            if fence:
+                if run[0] == fence[0] and len(run) >= len(fence) and not tail.strip(" \t"):
+                    fence = ""
+            elif run[0] == "~" or "`" not in tail:
+                fence = run
+                fenced = True
+        yield line, fenced
+
+
 def strip_code(text: str) -> str:
     """Mask literal code with spaces, preserving every offset and newline.
 
@@ -136,34 +154,13 @@ def strip_code(text: str) -> str:
             if text[position] not in "\r\n":
                 masked[position] = " "
 
-    fence_character = ""
-    fence_length = 0
     prose_start = 0
     prose_spans: list[tuple[int, int]] = []
     offset = 0
-    for line in text.splitlines(keepends=True):
-        boundary = _CODE_FENCE_RE.match(line)
-        literal = False
-        if fence_character:
+    for line, fenced in _markdown_lines(text):
+        literal = fenced or _INDENTED_CODE_RE.match(line) is not None
+        if literal:
             blank(offset, offset + len(line))
-            literal = True
-            if boundary:
-                run, tail = boundary.groups()
-                if (
-                    run[0] == fence_character
-                    and len(run) >= fence_length
-                    and not tail.strip(" \t")
-                ):
-                    fence_character = ""
-        elif _INDENTED_CODE_RE.match(line):
-            blank(offset, offset + len(line))
-            literal = True
-        elif boundary:
-            run, tail = boundary.groups()
-            if run[0] == "~" or "`" not in tail:
-                fence_character, fence_length = run[0], len(run)
-                blank(offset, offset + len(line))
-                literal = True
         if literal or not line.strip():
             if prose_start < offset:
                 prose_spans.append((prose_start, offset))

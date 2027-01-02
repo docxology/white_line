@@ -26,7 +26,7 @@ manuscript's `../../output/figures/*.png` links resolve only after
 project's own deterministic builder, so the suite is order-independent rather
 than order-fragile. The rebuild is never masked: a builder failure surfaces as
 an error. `uv run --locked python scripts/check_docs_links.py` checks relative
-Markdown links and treats missing targets declared in
+Markdown links outside backtick and tilde fences. It treats missing targets declared in
 `data/generated_figures.json` as a prerequisite naming the figure-build command,
 not as unexplained dead links.
 

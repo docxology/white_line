@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Ignore fenced code examples in the Markdown link audit while checking links
+  on both sides of each block.
+
 ## [2026.12.29] (planned)
 
 ### Changed
