@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
@@ -46,7 +45,6 @@ SKIP_DIRECTORIES = frozenset(
 )
 
 MARKDOWN_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-MARKDOWN_FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
 _MANIFEST_FIELDS = (
@@ -210,48 +208,16 @@ def source_markdown_files(root: Path) -> list[Path]:
     return found
 
 
-def _outside_fenced_code(text: str) -> Iterator[str]:
-    """Yield contiguous Markdown source between top-level fenced code blocks."""
-
-    fence = ""
-    lines: list[str] = []
-    for line in text.splitlines(keepends=True):
-        match = MARKDOWN_FENCE_RE.match(line.rstrip("\r\n"))
-        if fence:
-            if match is not None:
-                marker, info = match.groups()
-                if (
-                    marker[0] == fence[0]
-                    and len(marker) >= len(fence)
-                    and not info.strip()
-                ):
-                    fence = ""
-            continue
-
-        if match is not None:
-            marker, info = match.groups()
-            if marker[0] == "~" or "`" not in info:
-                if lines:
-                    yield "".join(lines)
-                    lines.clear()
-                fence = marker
-                continue
-        lines.append(line)
-    if lines:
-        yield "".join(lines)
-
-
 def relative_link_targets(path: Path) -> list[str]:
-    """Return relative filesystem link targets outside fenced code."""
+    """Return relative filesystem link targets in one Markdown file."""
 
     targets: list[str] = []
-    for section in _outside_fenced_code(path.read_text(encoding="utf-8")):
-        for target in MARKDOWN_LINK_RE.findall(section):
-            if target.startswith("#") or SCHEME_RE.match(target):
-                continue
-            bare = target.split("#", 1)[0]
-            if bare:
-                targets.append(bare)
+    for target in MARKDOWN_LINK_RE.findall(path.read_text(encoding="utf-8")):
+        if target.startswith("#") or SCHEME_RE.match(target):
+            continue
+        bare = target.split("#", 1)[0]
+        if bare:
+            targets.append(bare)
     return targets
 
 
