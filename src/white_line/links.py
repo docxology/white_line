@@ -224,7 +224,7 @@ def relative_link_targets(path: Path) -> list[str]:
 def docs_link_report(project_root: Path) -> dict[str, Any]:
     """Audit relative Markdown links and generated-figure prerequisites.
 
-    ``passed`` is true when no escaping or unexplained unresolved link exists.
+    ``passed`` requires a directory and no escaping or unexplained unresolved links.
     Missing generated figures declared in the manifest are reported in
     ``missing_generated`` and ``warnings`` with the build command, not as dead
     links. A present generated figure renders as an ordinary passing link.
@@ -246,7 +246,13 @@ def docs_link_report(project_root: Path) -> dict[str, Any]:
     if manifest is None and manifest_error is None:
         manifest = _default_generated_figure_manifest()
 
-    for path in source_markdown_files(root):
+    if root.is_dir():
+        markdown_files = source_markdown_files(root)
+    else:
+        markdown_files = []
+        errors.append(f"project root is not a directory: {root}")
+
+    for path in markdown_files:
         source = path.relative_to(root).as_posix()
         for target in relative_link_targets(path):
             resolved = (path.parent / target).resolve()
@@ -306,7 +312,7 @@ def docs_link_report(project_root: Path) -> dict[str, Any]:
             "present": sorted(present_generated),
             "missing": sorted(missing_targets),
         },
-        "scanned_files": len(source_markdown_files(root)),
+        "scanned_files": len(markdown_files),
     }
 
 

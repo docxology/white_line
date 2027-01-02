@@ -12,7 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> int:
-    """Print the link audit and exit non-zero only for unexplained link errors.
+    """Print the link audit and exit non-zero when the report fails.
 
     Missing generated figures declared in ``data/generated_figures.json`` are
     reported clearly with the ``scripts/build_figures.py`` remedy, because a
