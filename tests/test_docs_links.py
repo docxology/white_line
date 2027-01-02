@@ -205,3 +205,38 @@ def test_check_docs_links_rejects_an_invalid_root(
     assert payload["passed"] is False
     assert payload["scanned_files"] == 0
     assert payload["errors"] == [f"project root is not a directory: {root.resolve()}"]
+
+
+@pytest.mark.parametrize(("fence", "other"), [("````", "~~~~"), ("~~~~", "````")])
+def test_links_before_and_after_fenced_examples(tmp_path: Path, fence: str, other: str) -> None:
+    (tmp_path / "README.md").write_text(
+        "[before](before.md)\n"
+        f"  {fence}markdown\n"
+        "[example](./placeholder.md)\n"
+        f"{other}\n"
+        f"{fence[:-1]}\n"
+        f"{fence} still code\n"
+        "[another](inside.md)\n"
+        f"   {fence}{fence[0]} \t\n"
+        "- A list\n"
+        "    - [after](after.md)\n",
+        encoding="utf-8",
+    )
+
+    report = docs_link_report(tmp_path)
+
+    assert report["passed"] is False
+    assert report["unresolvable_links"] == [
+        "README.md -> before.md",
+        "README.md -> after.md",
+    ]
+
+
+def test_links_cannot_span_a_fenced_block(tmp_path: Path) -> None:
+    (tmp_path / "README.md").write_text(
+        "[unfinished\n```\ncode\n```\n](fake.md)\n"
+        "[real\nlabel](missing.md#section)\n"
+        "~~~\n[unclosed fence](example.md)\n",
+        encoding="utf-8",
+    )
+    assert docs_link_report(tmp_path)["unresolvable_links"] == ["README.md -> missing.md"]

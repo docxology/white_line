@@ -13,8 +13,11 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from itertools import groupby
 from pathlib import Path
 from typing import Any, cast
+
+from .formalism import _markdown_lines
 
 #: Manifest of the generated figure targets manuscript links may name.
 GENERATED_FIGURES_MANIFEST = "data/generated_figures.json"
@@ -212,12 +215,18 @@ def relative_link_targets(path: Path) -> list[str]:
     """Return relative filesystem link targets in one Markdown file."""
 
     targets: list[str] = []
-    for target in MARKDOWN_LINK_RE.findall(path.read_text(encoding="utf-8")):
-        if target.startswith("#") or SCHEME_RE.match(target):
+    lines = _markdown_lines(path.read_text(encoding="utf-8"))
+    # A multiline label cannot start before a code block and finish after it.
+    for fenced, block in groupby(lines, key=lambda pair: pair[1]):
+        if fenced:
             continue
-        bare = target.split("#", 1)[0]
-        if bare:
-            targets.append(bare)
+        prose = "".join(line for line, _ in block)
+        for target in MARKDOWN_LINK_RE.findall(prose):
+            if target.startswith("#") or SCHEME_RE.match(target):
+                continue
+            bare = target.split("#", 1)[0]
+            if bare:
+                targets.append(bare)
     return targets
 
 
