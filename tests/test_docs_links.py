@@ -208,7 +208,9 @@ def test_check_docs_links_rejects_an_invalid_root(
 
 
 @pytest.mark.parametrize(("fence", "other"), [("````", "~~~~"), ("~~~~", "````")])
-def test_links_before_and_after_fenced_examples(tmp_path: Path, fence: str, other: str) -> None:
+def test_links_before_and_after_fenced_examples(
+    tmp_path: Path, fence: str, other: str
+) -> None:
     (tmp_path / "README.md").write_text(
         "[before](before.md)\n"
         f"  {fence}markdown\n"
@@ -239,4 +241,35 @@ def test_links_cannot_span_a_fenced_block(tmp_path: Path) -> None:
         "~~~\n[unclosed fence](example.md)\n",
         encoding="utf-8",
     )
-    assert docs_link_report(tmp_path)["unresolvable_links"] == ["README.md -> missing.md"]
+    assert docs_link_report(tmp_path)["unresolvable_links"] == [
+        "README.md -> missing.md"
+    ]
+
+
+def test_reference_links_find_missing_targets_and_ignore_unused_definitions(tmp_path):
+    (tmp_path / "README.md").write_text(
+        "[referenced][Broken Ref] and [short] and [collapsed][]\n\n"
+        "[broken ref]: <missing.md#section>\n"
+        "[short]: other.md\n"
+        "[collapsed]: third.md\n"
+        "[unused]: never-followed.md\n",
+        encoding="utf-8",
+    )
+
+    assert docs_link_report(tmp_path)["unresolvable_links"] == [
+        "README.md -> missing.md",
+        "README.md -> other.md",
+        "README.md -> third.md",
+    ]
+
+
+def test_link_syntax_inside_inline_code_is_literal(tmp_path):
+    (tmp_path / "README.md").write_text(
+        "Show `[example](no-file.md)` and `[literal]`.\n\n"
+        "[literal]: unused.md\n"
+        "[a `code` label](actual.md)\n",
+        encoding="utf-8",
+    )
+    assert docs_link_report(tmp_path)["unresolvable_links"] == [
+        "README.md -> actual.md"
+    ]

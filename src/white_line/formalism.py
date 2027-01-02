@@ -131,7 +131,11 @@ def _markdown_lines(text: str) -> Iterator[tuple[str, bool]]:
         if boundary:
             run, tail = boundary.groups()
             if fence:
-                if run[0] == fence[0] and len(run) >= len(fence) and not tail.strip(" \t"):
+                if (
+                    run[0] == fence[0]
+                    and len(run) >= len(fence)
+                    and not tail.strip(" \t")
+                ):
                     fence = ""
             elif run[0] == "~" or "`" not in tail:
                 fence = run
@@ -147,6 +151,10 @@ def strip_code(text: str) -> str:
     four-space or tab-indented code lines are literal too.
     """
 
+    return _mask_code(text, strip_indented=True)
+
+
+def _mask_code(text: str, *, strip_indented: bool) -> str:
     masked = list(text)
 
     def blank(start: int, end: int) -> None:
@@ -158,7 +166,9 @@ def strip_code(text: str) -> str:
     prose_spans: list[tuple[int, int]] = []
     offset = 0
     for line, fenced in _markdown_lines(text):
-        literal = fenced or _INDENTED_CODE_RE.match(line) is not None
+        literal = fenced or (
+            strip_indented and _INDENTED_CODE_RE.match(line) is not None
+        )
         if literal:
             blank(offset, offset + len(line))
         if literal or not line.strip():

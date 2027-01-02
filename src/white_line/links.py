@@ -17,7 +17,7 @@ from itertools import groupby
 from pathlib import Path
 from typing import Any, cast
 
-from .formalism import _markdown_lines
+from .formalism import _markdown_lines, _mask_code
 
 #: Manifest of the generated figure targets manuscript links may name.
 GENERATED_FIGURES_MANIFEST = "data/generated_figures.json"
@@ -49,6 +49,13 @@ SKIP_DIRECTORIES = frozenset(
 
 MARKDOWN_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
+
+_REFERENCE_DEFINITION_RE = re.compile(
+    r"^ {0,3}\[([^\[\]\n]+)\]:[ \t]*(?:<([^>\n]+)>|([^\s<>]+))[^\n]*$",
+    re.MULTILINE,
+)
+_REFERENCE_USE_RE = re.compile(r"(?<!\\)\[([^\[\]\n]+)\](?:\[([^\[\]\n]*)\])?")
+
 
 _MANIFEST_FIELDS = (
     "schema_version",
@@ -211,21 +218,42 @@ def source_markdown_files(root: Path) -> list[Path]:
     return found
 
 
-def relative_link_targets(path: Path) -> list[str]:
-    """Return relative filesystem link targets in one Markdown file."""
+def _reference_key(label: str) -> str:
+    return " ".join(label.split()).casefold()
 
-    targets: list[str] = []
+
+def relative_link_targets(path: Path) -> list[str]:
+    """Return active inline and reference-style relative link targets."""
+
     lines = _markdown_lines(path.read_text(encoding="utf-8"))
-    # A multiline label cannot start before a code block and finish after it.
-    for fenced, block in groupby(lines, key=lambda pair: pair[1]):
-        if fenced:
-            continue
-        prose = "".join(line for line, _ in block)
-        for target in MARKDOWN_LINK_RE.findall(prose):
+    # Mask inline code without masking a link on an indented list continuation.
+    # Keep prose blocks separate so link syntax cannot cross a fenced example.
+    blocks = [
+        _mask_code("".join(line for line, _ in block), strip_indented=False)
+        for fenced, block in groupby(lines, key=lambda pair: pair[1])
+        if not fenced
+    ]
+    definitions: dict[str, str] = {}
+    prose_blocks = []
+    for block in blocks:
+        for match in _REFERENCE_DEFINITION_RE.finditer(block):
+            label, angle, bare = match.groups()
+            definitions.setdefault(_reference_key(label), angle or bare)
+        prose_blocks.append(_REFERENCE_DEFINITION_RE.sub("", block))
+
+    targets = []
+    for block in prose_blocks:
+        inline = list(MARKDOWN_LINK_RE.finditer(block))
+        links = [(match.start(), match[1]) for match in inline]
+        reference_text = MARKDOWN_LINK_RE.sub(lambda match: " " * len(match[0]), block)
+        for match in _REFERENCE_USE_RE.finditer(reference_text):
+            key = _reference_key(match[2] or match[1])
+            if key in definitions:
+                links.append((match.start(), definitions[key]))
+        for _, target in sorted(links):
             if target.startswith("#") or SCHEME_RE.match(target):
                 continue
-            bare = target.split("#", 1)[0]
-            if bare:
+            if bare := target.split("#", 1)[0]:
                 targets.append(bare)
     return targets
 

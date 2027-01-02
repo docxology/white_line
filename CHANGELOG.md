@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Recognize reference-style documentation links and skip inline code examples
+  in the relative-link audit.
+
 ### Fixed
 
 - Ignore fenced code examples in the Markdown link audit while checking links

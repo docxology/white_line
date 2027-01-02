@@ -489,7 +489,7 @@ Validated declaration of figures produced by ``scripts/build_figures.py``.
 | `validate_generated_figure_manifest` | `validate_generated_figure_manifest(document)` | Validate the generated-figure manifest and return its typed contents. |
 | `load_generated_figure_manifest` | `load_generated_figure_manifest(project_root)` | Read the manifest if present; return ``(manifest, error)``. |
 | `source_markdown_files` | `source_markdown_files(root)` | Every Markdown source under *root*, excluding generated trees. |
-| `relative_link_targets` | `relative_link_targets(path)` | Return relative filesystem link targets in one Markdown file. |
+| `relative_link_targets` | `relative_link_targets(path)` | Return active inline and reference-style relative link targets. |
 | `docs_link_report` | `docs_link_report(project_root)` | Audit relative Markdown links and generated-figure prerequisites. |
 
 
